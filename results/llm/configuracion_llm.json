@@ -1,0 +1,120 @@
+{
+  "generado": "2026-11-10T00:17:30",
+  "ollama_version": "0.40.16",
+  "modelo": "gemma3:4b",
+  "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "bytes": 3338801804,
+  "descargado": "2026-09-04T23:43:33.3152738-04:00",
+  "familia": "gemma3",
+  "parametros_modelo": 4299915632,
+  "cuantizacion": "Q4_K_M",
+  "contexto_maximo_modelo": 131072,
+  "capacidades": [
+    "completion",
+    "vision"
+  ],
+  "sistema_como_turno_de_usuario": true,
+  "parametros": [
+    {
+      "parametro": "temperature",
+      "valor_efectivo": 0.1,
+      "fijado_por": "proyecto (configs/llm_config.yaml)",
+      "valor_en_modelfile": "1"
+    },
+    {
+      "parametro": "top_k",
+      "valor_efectivo": "64",
+      "fijado_por": "Modelfile del modelo (no lo eligió el proyecto)",
+      "valor_en_modelfile": "64"
+    },
+    {
+      "parametro": "top_p",
+      "valor_efectivo": "0.95",
+      "fijado_por": "Modelfile del modelo (no lo eligió el proyecto)",
+      "valor_en_modelfile": "0.95"
+    },
+    {
+      "parametro": "repeat_penalty",
+      "valor_efectivo": 1.2,
+      "fijado_por": "proyecto (configs/llm_config.yaml)",
+      "valor_en_modelfile": "—"
+    },
+    {
+      "parametro": "num_ctx",
+      "valor_efectivo": 4096,
+      "fijado_por": "proyecto (configs/llm_config.yaml)",
+      "valor_en_modelfile": "—"
+    },
+    {
+      "parametro": "num_predict",
+      "valor_efectivo": 200,
+      "fijado_por": "proyecto (configs/llm_config.yaml)",
+      "valor_en_modelfile": "—"
+    },
+    {
+      "parametro": "seed",
+      "valor_efectivo": "no fijado",
+      "fijado_por": "nadie: rige el valor interno de Ollama",
+      "valor_en_modelfile": "—"
+    },
+    {
+      "parametro": "stop",
+      "valor_efectivo": "<end_of_turn>",
+      "fijado_por": "Modelfile del modelo (no lo eligió el proyecto)",
+      "valor_en_modelfile": "<end_of_turn>"
+    }
+  ],
+  "cliente": {
+    "timeout_seconds": 60,
+    "salida_estructurada": {
+      "enabled": true,
+      "max_intentos": 3,
+      "max_acciones": 3
+    },
+    "llamadas": "dos por reporte: la frase de atribución (esquema {frase: string}) y la selección de acciones (enum cerrado); Python compone el reporte"
+  },
+  "prompts_de_sistema": {
+    "system_prompt_frase_path": {
+      "archivo": "src/llm_explainer/system_prompt_frase.txt",
+      "lineas": 43,
+      "caracteres": 2411,
+      "sha256": "b6c7a98965cd35aa"
+    },
+    "system_prompt_acciones_path": {
+      "archivo": "src/llm_explainer/system_prompt_acciones.txt",
+      "lineas": 27,
+      "caracteres": 1371,
+      "sha256": "ff329801f4ab0b1c"
+    },
+    "system_prompt_path": {
+      "archivo": "src/llm_explainer/system_prompt.txt",
+      "lineas": 89,
+      "caracteres": 6021,
+      "sha256": "40e8700d01aa70c9"
+    }
+  },
+  "payload_estructura": {
+    "case_id": "str",
+    "model_used": "str",
+    "risk_score": "float",
+    "prediction": "str",
+    "riesgo": "NoneType",
+    "aumentan_riesgo": [
+      "descripcion_clinica",
+      "value"
+    ],
+    "disminuyen_riesgo": [
+      "descripcion_clinica",
+      "value"
+    ],
+    "top_features": [
+      "descripcion_clinica",
+      "direction",
+      "name",
+      "shap_value",
+      "value"
+    ],
+    "acciones_permitidas": "list",
+    "_meta": "dict"
+  }
+}

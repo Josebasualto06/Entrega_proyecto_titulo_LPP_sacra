@@ -1,0 +1,29 @@
+columna,entra_al_modelo,tipo,auroc_univariado,auroc_orientado,informacion_mutua,n_con_valor_1,prevalencia_si_1,prevalencia_si_0,lectura
+zona_anatomica == sacro (control positivo: es la etiqueta),no,binaria,1.0,1.0,0.15605,734,1.0,0.0,fuga probable
+diabetes_complicated,sí,binaria,0.5819,0.5819,0.00238,4573,0.0617,0.0289,sin señal de fuga directa
+renal_disease,sí,binaria,0.571,0.571,0.00162,5661,0.0541,0.0294,sin señal de fuga directa
+heart_failure,sí,binaria,0.5699,0.5699,0.00145,6944,0.0505,0.0289,sin señal de fuga directa
+adm_type_EW EMER.,sí,binaria,0.5676,0.5676,0.00132,7612,0.0489,0.0287,sin señal de fuga directa
+dementia,sí,binaria,0.5562,0.5562,0.00152,2934,0.0634,0.0317,sin señal de fuga directa
+hospital_expire_flag (control: posterior),no,binaria,0.5476,0.5476,0.00125,2470,0.0636,0.0325,sin señal de fuga directa
+adm_type_SURGICAL SAME DAY ADMISSION,sí,binaria,0.4581,0.5419,0.00158,2347,0.0111,0.0396,sin señal de fuga directa
+adm_type_ELECTIVE,sí,binaria,0.4852,0.5148,0.00071,687,0.0058,0.0374,sin señal de fuga directa
+adm_type_OBSERVATION ADMIT,sí,binaria,0.4854,0.5146,8e-05,5692,0.0327,0.0377,sin señal de fuga directa
+liver_mild,sí,binaria,0.5128,0.5128,0.00017,1293,0.0503,0.0354,sin señal de fuga directa
+adm_type_URGENT,sí,binaria,0.5125,0.5125,8e-05,3149,0.0419,0.0353,sin señal de fuga directa
+hemiplegia,sí,binaria,0.5113,0.5113,0.00012,1543,0.0467,0.0355,sin señal de fuga directa
+liver_severe,sí,binaria,0.5112,0.5112,0.00021,749,0.0574,0.0355,sin señal de fuga directa
+peptic_ulcer,sí,binaria,0.51,0.51,0.00021,574,0.061,0.0356,sin señal de fuga directa
+connective_tissue,sí,binaria,0.5086,0.5086,0.00013,765,0.0523,0.0357,sin señal de fuga directa
+myocardial_infarction,sí,binaria,0.5077,0.5077,2e-05,4436,0.0388,0.0356,sin señal de fuga directa
+peripheral_vascular,sí,binaria,0.5062,0.5062,2e-05,2568,0.0397,0.0358,sin señal de fuga directa
+adm_type_DIRECT EMER.,sí,binaria,0.494,0.506,0.0001,618,0.0227,0.0367,sin señal de fuga directa
+metastatic_cancer,sí,binaria,0.5054,0.5054,3e-05,1360,0.0419,0.0359,sin señal de fuga directa
+diabetes_uncomplicated,sí,binaria,0.4971,0.5029,0.0,2755,0.0348,0.0365,sin señal de fuga directa
+aids_hiv,sí,binaria,0.5027,0.5027,0.00012,59,0.1017,0.0361,sin señal de fuga directa
+malignancy,sí,binaria,0.4981,0.5019,0.0,2361,0.0352,0.0365,sin señal de fuga directa
+adm_type_EU OBSERVATION,sí,binaria,0.4985,0.5015,0.00011,59,0.0,0.0364,sin señal de fuga directa
+adm_type_DIRECT OBSERVATION,sí,binaria,0.4988,0.5012,8e-05,46,0.0,0.0364,sin señal de fuga directa
+cerebrovascular,sí,binaria,0.5003,0.5003,0.0,4313,0.0364,0.0363,sin señal de fuga directa
+copd,sí,binaria,0.4999,0.5001,0.0,5043,0.0363,0.0363,sin señal de fuga directa
+adm_type_AMBULATORY OBSERVATION,sí,binaria,0.4999,0.5001,0.0,2,0.0,0.0363,sin señal de fuga directa

@@ -1,0 +1,33 @@
+{
+  "version": "v2_1_estricto",
+  "prevalencia_basal_cohorte": 0.035741471178465156,
+  "modelos": {
+    "XGB": {
+      "archivo": "platt_xgb.pkl",
+      "umbral_crudo": 0.0242,
+      "umbral_calibrado": 0.017040861493894544,
+      "reproduce_publicado": true,
+      "prob_media_predicha": 0.0341,
+      "pendiente_calibracion": 0.99724,
+      "brier": 0.03213
+    },
+    "RF": {
+      "archivo": "platt_rf.pkl",
+      "umbral_crudo": 0.2472,
+      "umbral_calibrado": 0.028600352959796398,
+      "reproduce_publicado": true,
+      "prob_media_predicha": 0.03506,
+      "pendiente_calibracion": 0.92822,
+      "brier": 0.0323
+    },
+    "LR": {
+      "archivo": "platt_lr.pkl",
+      "umbral_crudo": 0.3907,
+      "umbral_calibrado": 0.019837773318596465,
+      "reproduce_publicado": true,
+      "prob_media_predicha": 0.03292,
+      "pendiente_calibracion": 0.95134,
+      "brier": 0.03243
+    }
+  }
+}

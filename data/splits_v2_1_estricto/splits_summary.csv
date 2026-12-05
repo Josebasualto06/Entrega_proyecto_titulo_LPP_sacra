@@ -1,0 +1,4 @@
+split,n_total,n_sacro,pct_sacro,n_subjects
+train,20212,734,3.63,16529
+val,4331,137,3.16,3534
+test,4359,162,3.72,3577

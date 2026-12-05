@@ -1,0 +1,4 @@
+modelo,test_auprc_mean,test_auprc_std,test_auroc_mean,test_auroc_std,test_lift_mean,test_lift_std,umbral_validacion_mean,umbral_validacion_std,alertados_validacion_mean,alertados_validacion_std,alertados_prueba_mean,alertados_prueba_std,sensibilidad_prueba_mean,sensibilidad_prueba_std,especificidad_prueba_mean,especificidad_prueba_std,vpp_prueba_mean,vpp_prueba_std,nne_prueba_mean,nne_prueba_std,n_semillas
+LR,0.2043,0.0,0.8625,0.0,5.5,0.0,0.3907,0.0,0.3012,0.0001,0.3138,0.0002,0.8704,0.0,0.7076,0.0002,0.1031,0.0,9.7,0.0,5
+RF,0.2316,0.0088,0.8565,0.001,6.234,0.2368,0.2394,0.0075,0.242,0.0104,0.2539,0.0084,0.7951,0.0101,0.767,0.0086,0.1165,0.0033,8.6,0.2121,5
+XGB,0.2276,0.0112,0.8488,0.0062,6.124,0.3017,0.0441,0.0164,0.3277,0.0599,0.3417,0.0619,0.8445,0.0442,0.6777,0.0626,0.0936,0.0122,10.86,1.4082,5

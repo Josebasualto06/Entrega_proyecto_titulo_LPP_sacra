@@ -1,0 +1,13 @@
+comparacion,metrica,diferencia_media,sd_diferencias,t_sin_corregir,p_sin_corregir,t_corregido,p_corregido,ic95_cor_inf,ic95_cor_sup,gl,k_total,razon_n2_n1
+M5_sin_indice vs M3_indice_actual,AUPRC,0.0039,0.0183,1.079,0.2912,0.401,0.6921,-0.0164,0.0243,24,25,0.25
+M5_sin_indice vs M3_indice_actual,AUROC,-0.0008,0.0062,-0.626,0.537,-0.233,0.818,-0.0076,0.0061,24,25,0.25
+M5_sin_indice vs M3_charlson_1987,AUPRC,0.0034,0.0192,0.89,0.3826,0.33,0.744,-0.0179,0.0248,24,25,0.25
+M5_sin_indice vs M3_charlson_1987,AUROC,-0.0012,0.0069,-0.849,0.4043,-0.315,0.7553,-0.0089,0.0065,24,25,0.25
+M5_sin_indice vs M3_quan_2011,AUPRC,-0.0006,0.0153,-0.206,0.8387,-0.076,0.9397,-0.0176,0.0163,24,25,0.25
+M5_sin_indice vs M3_quan_2011,AUROC,-0.0013,0.0064,-1.039,0.3092,-0.386,0.703,-0.0085,0.0058,24,25,0.25
+M3_charlson_1987 vs M3_quan_2011,AUPRC,-0.004,0.0139,-1.459,0.1576,-0.542,0.593,-0.0195,0.0114,24,25,0.25
+M3_charlson_1987 vs M3_quan_2011,AUROC,-0.0002,0.0044,-0.182,0.857,-0.068,0.9466,-0.0051,0.0047,24,25,0.25
+M3_charlson_1987 vs M3_indice_actual,AUPRC,0.0005,0.0116,0.228,0.8219,0.084,0.9334,-0.0123,0.0134,24,25,0.25
+M3_charlson_1987 vs M3_indice_actual,AUROC,0.0004,0.0049,0.413,0.6834,0.153,0.8794,-0.005,0.0058,24,25,0.25
+M3_quan_2011 vs M3_indice_actual,AUPRC,0.0046,0.011,2.08,0.0484,0.772,0.4474,-0.0076,0.0168,24,25,0.25
+M3_quan_2011 vs M3_indice_actual,AUROC,0.0006,0.0052,0.545,0.5908,0.202,0.8413,-0.0052,0.0063,24,25,0.25

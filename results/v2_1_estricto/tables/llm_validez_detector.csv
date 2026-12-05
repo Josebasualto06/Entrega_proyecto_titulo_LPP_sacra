@@ -1,0 +1,21 @@
+reportes_etiquetados,admisiones_distintas,escenario,ambiguo_contado_como,n_ambiguos,medida,k,n,pct,ic_inf,ic_sup,metodo_ic,rango_wilson_inf,rango_wilson_sup
+60,51,etiqueta final,si,0,VPP (marcados por la regla con inversión en la referencia),28.0,30.0,93.3,78.7,98.2,Wilson,,
+60,51,etiqueta final,si,0,VPN (no marcados sin inversión en la referencia),30.0,30.0,100.0,88.6,100.0,Wilson,,
+60,51,etiqueta final,si,0,Sensibilidad (ponderada por estrato),,,100.0,100.0,100.0,"bootstrap estratificado (2000, semilla 42)",82.8,100.0
+60,51,etiqueta final,si,0,Especificidad (ponderada por estrato),,,95.6,89.6,100.0,"bootstrap estratificado (2000, semilla 42)",85.7,98.7
+60,51,etiqueta final,si,0,prev_real: tasa de inversión corregida,,,38.3,34.2,41.0,"bootstrap estratificado (2000, semilla 42)",32.3,46.9
+60,51,etiqueta final,no,0,VPP (marcados por la regla con inversión en la referencia),28.0,30.0,93.3,78.7,98.2,Wilson,,
+60,51,etiqueta final,no,0,VPN (no marcados sin inversión en la referencia),30.0,30.0,100.0,88.6,100.0,Wilson,,
+60,51,etiqueta final,no,0,Sensibilidad (ponderada por estrato),,,100.0,100.0,100.0,"bootstrap estratificado (2000, semilla 42)",82.8,100.0
+60,51,etiqueta final,no,0,Especificidad (ponderada por estrato),,,95.6,89.6,100.0,"bootstrap estratificado (2000, semilla 42)",85.7,98.7
+60,51,etiqueta final,no,0,prev_real: tasa de inversión corregida,,,38.3,34.2,41.0,"bootstrap estratificado (2000, semilla 42)",32.3,46.9
+60,51,sensibilidad: lectura alternativa de 'junto con',si,10,VPP (marcados por la regla con inversión en la referencia),28.0,30.0,93.3,78.7,98.2,Wilson,,
+60,51,sensibilidad: lectura alternativa de 'junto con',si,10,VPN (no marcados sin inversión en la referencia),30.0,30.0,100.0,88.6,100.0,Wilson,,
+60,51,sensibilidad: lectura alternativa de 'junto con',si,10,Sensibilidad (ponderada por estrato),,,100.0,100.0,100.0,"bootstrap estratificado (2000, semilla 42)",82.8,100.0
+60,51,sensibilidad: lectura alternativa de 'junto con',si,10,Especificidad (ponderada por estrato),,,95.6,89.6,100.0,"bootstrap estratificado (2000, semilla 42)",85.7,98.7
+60,51,sensibilidad: lectura alternativa de 'junto con',si,10,prev_real: tasa de inversión corregida,,,38.3,34.2,41.0,"bootstrap estratificado (2000, semilla 42)",32.3,46.9
+60,51,sensibilidad: lectura alternativa de 'junto con',no,10,VPP (marcados por la regla con inversión en la referencia),18.0,30.0,60.0,42.3,75.4,Wilson,,
+60,51,sensibilidad: lectura alternativa de 'junto con',no,10,VPN (no marcados sin inversión en la referencia),30.0,30.0,100.0,88.6,100.0,Wilson,,
+60,51,sensibilidad: lectura alternativa de 'junto con',no,10,Sensibilidad (ponderada por estrato),,,100.0,100.0,100.0,"bootstrap estratificado (2000, semilla 42)",72.2,100.0
+60,51,sensibilidad: lectura alternativa de 'junto con',no,10,Especificidad (ponderada por estrato),,,78.2,71.7,86.0,"bootstrap estratificado (2000, semilla 42)",68.9,85.4
+60,51,sensibilidad: lectura alternativa de 'junto con',no,10,prev_real: tasa de inversión corregida,,,24.6,17.8,31.4,"bootstrap estratificado (2000, semilla 42)",17.4,37.6

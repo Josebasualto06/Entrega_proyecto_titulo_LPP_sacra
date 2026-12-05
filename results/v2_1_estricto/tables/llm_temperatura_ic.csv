@@ -1,0 +1,6 @@
+temperatura,reportes,con_inversion,con_inversion_pct,ic_inf,ic_sup,identicos_pct,identicos_min_caso,identicos_max_caso
+0.0,25,1,4.0,0.7,19.5,84.0,60.0,100.0
+0.1,25,2,8.0,2.2,25.0,66.0,30.0,100.0
+0.3,25,3,12.0,4.2,30.0,40.0,10.0,100.0
+0.7,25,3,12.0,4.2,30.0,14.0,0.0,30.0
+1.0,25,4,16.0,6.4,34.7,12.0,0.0,60.0

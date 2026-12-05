@@ -1,0 +1,10 @@
+{
+    "fecha":  "2026-11-17T03:22:57",
+    "procesador":  "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
+    "nucleos_fisicos":  8,
+    "nucleos_logicos":  16,
+    "memoria_gb":  13.8,
+    "sistema_operativo":  "Microsoft Windows 11 Home",
+    "aceleracion":  "ninguna: Ollama ejecuta el modelo en CPU (ollama ps: 100% CPU)",
+    "fuente":  "Get-CimInstance Win32_Processor, Win32_ComputerSystem, Win32_OperatingSystem"
+}

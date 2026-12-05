@@ -1,0 +1,5 @@
+variante,n_variables,cv_auprc_media,cv_auprc_sd,cv_auroc_media,cv_auroc_sd,test_auprc,test_auroc,test_razon_auprc_prevalencia
+sin_indice,231,0.2212,0.0334,0.8398,0.0121,0.2452,0.8525,6.6
+indice_codigo,232,0.2234,0.0315,0.8411,0.0133,0.238,0.8512,6.4
+charlson_1987,232,0.2268,0.0327,0.8416,0.0136,0.243,0.8481,6.54
+quan_2011,232,0.2223,0.0337,0.8404,0.0139,0.2215,0.8495,5.96

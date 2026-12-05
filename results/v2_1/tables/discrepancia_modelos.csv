@@ -1,0 +1,4 @@
+modelo,umbral_validacion,alertados,falsos_negativos,fn_alta_confianza_bajo_un_cuarto_del_umbral
+XGB,0.0445,1226,26,6
+RF,0.1972,1291,26,1
+LR,0.4756,966,33,5

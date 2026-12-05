@@ -1,0 +1,10 @@
+paso,criterio,admisiones,pacientes,excluidas_en_este_paso
+0,Todas las admisiones de MIMIC-IV v3.1,546028,223452.0,
+1,Edad al ingreso >= 60 años,287702,111122.0,258326.0
+2,Hospitalización >= 24 h,240395,100379.0,47307.0
+3,Al menos una estancia en UCI,54657,42238.0,185738.0
+4,Codificada en CIE-10,28902,23640.0,25755.0
+5,Etiqueta por admisión: con código L89.15x,1033,,
+4b,Excluidas en el paso 4 con código CIE-9 707.03,955,,
+4c,Excluidas en el paso 4: con códigos CIE-9 y sin CIE-10,25746,,
+4d,Excluidas en el paso 4: sin ningún diagnóstico registrado,9,,

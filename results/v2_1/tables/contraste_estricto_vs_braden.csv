@@ -1,0 +1,13 @@
+comparacion,metrica,media_a,media_b,diferencia_media,p_sin_corregir,p_corregido,ic95_cor_inf,ic95_cor_sup,gl
+XGB_estricto vs XGB_M1_Braden,AUPRC,0.2212,0.1597,0.0615,0.0,0.0001,0.0333,0.0897,24
+XGB_estricto vs XGB_M1_Braden,AUROC,0.8398,0.7929,0.047,0.0,0.0001,0.0263,0.0676,24
+XGB_estricto vs Braden_crudo,AUPRC,0.2212,0.1024,0.1187,0.0,0.0,0.0907,0.1467,24
+XGB_estricto vs Braden_crudo,AUROC,0.8398,0.7918,0.0481,0.0,0.0,0.033,0.0631,24
+XGB_sin_estancia vs XGB_M1_Braden,AUPRC,0.2362,0.1597,0.0765,0.0,0.0,0.0477,0.1053,24
+XGB_sin_estancia vs XGB_M1_Braden,AUROC,0.8512,0.7929,0.0583,0.0,0.0,0.0385,0.0781,24
+XGB_sin_estancia vs Braden_crudo,AUPRC,0.2362,0.1024,0.1337,0.0,0.0,0.1082,0.1593,24
+XGB_sin_estancia vs Braden_crudo,AUROC,0.8512,0.7918,0.0594,0.0,0.0,0.0441,0.0747,24
+XGB_M8_sinDxAlta vs XGB_M1_Braden,AUPRC,0.2405,0.1597,0.0808,0.0,0.0001,0.0444,0.1172,24
+XGB_M8_sinDxAlta vs XGB_M1_Braden,AUROC,0.8597,0.7929,0.0668,0.0,0.0,0.0451,0.0885,24
+XGB_M8_sinDxAlta vs Braden_crudo,AUPRC,0.2405,0.1024,0.1381,0.0,0.0,0.1055,0.1706,24
+XGB_M8_sinDxAlta vs Braden_crudo,AUROC,0.8597,0.7918,0.0679,0.0,0.0,0.0509,0.085,24

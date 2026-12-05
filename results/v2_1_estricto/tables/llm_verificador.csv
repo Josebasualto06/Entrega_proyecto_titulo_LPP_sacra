@@ -1,0 +1,12 @@
+medida,k,n,pct,ic_inf,ic_sup
+Reportes generados,600,600,100.0,99.4,100.0
+Bloqueados por el verificador,251,600,41.8,38.0,45.8
+  por dirección de un factor,246,600,41.0,37.1,45.0
+  por cifras ajenas,5,600,0.8,0.4,1.9
+  por formato,0,600,0.0,0.0,0.6
+Recuperados al regenerar una vez,22,251,8.8,5.9,12.9
+Resueltos con la frase de plantilla,229,251,91.2,87.1,94.1
+Reportes finales redactados por el modelo de lenguaje,371,600,61.8,57.9,65.6
+Error detectado sin verificador,251,600,41.8,38.0,45.8
+Error detectado con verificador,0,600,0.0,0.0,0.6
+Frases de plantilla marcadas por el detector (falsos positivos),39,229,17.0,12.7,22.4

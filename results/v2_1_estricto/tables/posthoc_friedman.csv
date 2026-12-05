@@ -1,0 +1,11 @@
+prueba,comparacion,estadistico,p,p_holm,rango_medio
+"Friedman (3 algoritmos, 25 pliegues)","LR, RF, XGB",1.52,0.4677,,LR_M3=1.92; RF_M3=1.88; XGB_M3=2.20
+Wilcoxon pareado + Holm,LR_M3 vs RF_M3,157.0,0.8949,0.8949,
+Wilcoxon pareado + Holm,LR_M3 vs XGB_M3,102.0,0.1073,0.3219,
+Wilcoxon pareado + Holm,RF_M3 vs XGB_M3,119.0,0.2521,0.5042,
+t corregido (Nadeau-Bengio) + Holm,XGB_M3 vs XGB_M1_Braden,4.503,0.0001,0.0005,
+t corregido (Nadeau-Bengio) + Holm,XGB_M3 vs Braden_crudo,8.74,0.0,0.0,
+t corregido (Nadeau-Bengio) + Holm,XGB_M1_Braden vs Braden_crudo,4.1,0.0004,0.0016,
+t corregido (Nadeau-Bengio) + Holm,XGB_M3 vs LR_M3,-0.702,0.4897,1.0,
+t corregido (Nadeau-Bengio) + Holm,XGB_M3 vs RF_M3,-0.422,0.677,1.0,
+t corregido (Nadeau-Bengio) + Holm,RF_M3 vs LR_M3,-0.061,0.952,1.0,

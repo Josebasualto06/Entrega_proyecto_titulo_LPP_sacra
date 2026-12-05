@@ -1,0 +1,3 @@
+metodo,k,n,pct,ic_inf,ic_sup,error_estandar_pct,admisiones,efecto_de_diseno
+"Wilson, reportes independientes (el del informe)",246,600,41.0,37.1,45.0,2.0,,
+"bootstrap por admisión, estratificado por clase (2000, semilla 42)",246,600,41.0,35.2,47.0,3.14,200.0,2.46

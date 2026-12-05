@@ -1,0 +1,7 @@
+comparacion,categorias,n,acuerdos,pct_acuerdo,kappa
+pasada A frente a pasada B,tres (si / no / ambiguo),60,60,100.0,1.0
+pasada A frente a pasada B,dos (si frente a no o ambiguo),60,60,100.0,1.0
+etiqueta final frente al autor (20 de 20),tres (si / no / ambiguo),20,9,45.0,-0.24293785310734473
+etiqueta final frente al autor (20 de 20),dos (si frente a no o ambiguo),20,9,45.0,-0.3414634146341464
+etiqueta final frente al autor tras la revisión conjunta (20 de 20),tres (si / no / ambiguo),20,20,100.0,1.0
+etiqueta final frente al autor tras la revisión conjunta (20 de 20),dos (si frente a no o ambiguo),20,20,100.0,1.0

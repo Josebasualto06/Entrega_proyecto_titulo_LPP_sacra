@@ -1,0 +1,4 @@
+version,archivo,n_admisiones_prueba,n_variables,tiene_indice,indice_shap_medio,indice_lugar,n_condiciones,condiciones_shap_suma,braden_total_shap_medio,braden_total_lugar
+v0,versiones/v0_informe_entregado/results/shap_values_sacro.parquet,8197,238,True,1.2771,1.0,16,0.1142,0.398,2
+v2_1,results/v2_1/shap_values_sacro.parquet,4359,238,False,,,17,0.1625,0.7372,1
+v2_1_charlson1987,results/v2_1_charlson1987/shap_values_sacro.parquet,4359,239,True,0.1462,6.0,17,0.1132,0.7826,1

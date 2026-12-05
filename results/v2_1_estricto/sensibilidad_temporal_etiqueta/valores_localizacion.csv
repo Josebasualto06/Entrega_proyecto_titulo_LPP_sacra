@@ -1,0 +1,107 @@
+value,sacro,n
+Coccyx,True,42977
+Sacrum,True,9109
+Gluteal - Left,False,8582
+Gluteal - Right,False,7593
+Heel - Right,False,5964
+Heel - Left,False,5756
+Lip,False,1707
+Facial,False,1629
+Back - Upper,False,1557
+Nose,False,1293
+Sacrum / Coccyx,True,1212
+Hip - Left,False,1183
+Ischial - Left,False,1087
+Ankle Lateral - Right,False,1032
+Perianal,False,928
+Knee - Right,False,848
+Ischial - Right,False,795
+Nare - Right,False,709
+Lower leg - Right,False,703
+Foot - Left,False,699
+Hip - Right,False,677
+Foot - Right,False,654
+Lower leg - Left,False,649
+Chin,False,626
+Knee - Left,False,621
+Ankle Lateral - Left,False,591
+Back - Lower,False,585
+Ear - Left,False,567
+Ear - Right,False,556
+Elbow - Right,False,520
+Toes - Right,False,487
+Elbow - Left,False,483
+Head - Right,False,479
+Toes - Left,False,473
+Rectal,False,472
+Penis,False,464
+Nare - Left,False,439
+Tongue,False,420
+Occipital,False,396
+Upper leg - Right,False,381
+Mouth - Right,False,375
+Ankle Medial - Left,False,335
+Upper leg - Left,False,290
+Scrotum,False,267
+Heel,False,256
+Hand - Left,False,239
+Iliac Crest - Left,False,232
+Head - Left,False,224
+Mouth - Left,False,214
+Iliac Crest - Right,False,210
+-,False,204
+Ankle Medial - Right,False,199
+Scapula - Right,False,189
+Abdominal,False,187
+Perineum,False,187
+Oral,False,148
+Chest - Left,False,136
+Chest - Right,False,134
+Ischial Tuberosity,False,131
+Scapula - Left,False,126
+Tracheostomy,False,125
+Groin - Right,False,123
+Wrist - Left,False,114
+Breast - Left,False,107
+Hand - Right,False,107
+Groin - Left,False,105
+Flank - Left,False,104
+Neck - Anterior,False,96
+Sternum,False,88
+Breast - Right,False,79
+Neck - Left,False,72
+Toe,False,66
+Shoulder - Left,False,63
+Shoulder - Right,False,55
+Trochanter,False,50
+Torso,False,48
+Wrist - Right,False,48
+Spinous Process,False,46
+Malleolus,False,41
+LUQ,False,39
+Lower arm - Right,False,38
+Iliac Crest,False,38
+Fingers - Left,False,38
+Knee,False,35
+RLQ,False,34
+Upper arm - Right,False,34
+Elbow,False,34
+Flank - Right,False,32
+Labia,False,24
+Neck - Right,False,22
+Mediastinal,False,20
+Neck - Posterior,False,20
+Occiput,False,17
+Scapula,False,17
+LLQ,False,16
+Axilla - Right,False,16
+Ear,False,14
+Lower arm - Left,False,14
+Upper arm - Left,False,13
+Eye - Left,False,11
+Eye - Right,False,10
+RUQ,False,8
+Shoulder,False,7
+Fingers - Right,False,5
+Axilla - Left,False,2
+Thoracotomy - Right,False,1

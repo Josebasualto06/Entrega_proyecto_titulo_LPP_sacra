@@ -1,0 +1,16 @@
+version_a,version_b,spearman_rho,admisiones_que_cambian,pct_que_cambian,media_a,media_b,n_admisiones
+codigo_actual|aditivo,codigo_actual|jerarquia,0.9976,2685,9.29,2.96,2.814,28902
+codigo_actual|aditivo,charlson_1987|aditivo,0.9668,12306,42.58,2.96,3.487,28902
+codigo_actual|aditivo,charlson_1987|jerarquia,0.9612,13388,46.32,2.96,3.341,28902
+codigo_actual|aditivo,quan_2011|aditivo,0.8952,16678,57.71,2.96,2.839,28902
+codigo_actual|aditivo,quan_2011|jerarquia,0.8945,17004,58.83,2.96,2.678,28902
+codigo_actual|jerarquia,charlson_1987|aditivo,0.9657,13913,48.14,2.814,3.487,28902
+codigo_actual|jerarquia,charlson_1987|jerarquia,0.9648,12306,42.58,2.814,3.341,28902
+codigo_actual|jerarquia,quan_2011|aditivo,0.8927,17316,59.91,2.814,2.839,28902
+codigo_actual|jerarquia,quan_2011|jerarquia,0.8947,16367,56.63,2.814,2.678,28902
+charlson_1987|aditivo,charlson_1987|jerarquia,0.9974,2685,9.29,3.487,3.341,28902
+charlson_1987|aditivo,quan_2011|aditivo,0.8838,19359,66.98,3.487,2.839,28902
+charlson_1987|aditivo,quan_2011|jerarquia,0.8845,19783,68.45,3.487,2.678,28902
+charlson_1987|jerarquia,quan_2011|aditivo,0.8777,19895,68.84,3.341,2.839,28902
+charlson_1987|jerarquia,quan_2011|jerarquia,0.8814,19153,66.27,3.341,2.678,28902
+quan_2011|aditivo,quan_2011|jerarquia,0.9984,2294,7.94,2.839,2.678,28902

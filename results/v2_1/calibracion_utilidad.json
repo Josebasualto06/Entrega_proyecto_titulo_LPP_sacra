@@ -1,0 +1,280 @@
+{
+  "n_val": 4331,
+  "n_test": 4359,
+  "prevalencia_test": 0.0372,
+  "modelos": {
+    "XGB": {
+      "calibracion": {
+        "sin_calibrar": {
+          "brier": 0.03929,
+          "prob_media_predicha": 0.0719,
+          "fraccion_observada": 0.0372,
+          "pendiente_calibracion": 0.727,
+          "intercepto_calibracion": -1.298
+        },
+        "isotonica": {
+          "brier": 0.03187,
+          "prob_media_predicha": 0.0332,
+          "fraccion_observada": 0.0372,
+          "pendiente_calibracion": 0.843,
+          "intercepto_calibracion": -0.263
+        },
+        "platt": {
+          "brier": 0.03226,
+          "prob_media_predicha": 0.0324,
+          "fraccion_observada": 0.0372,
+          "pendiente_calibracion": 1.029,
+          "intercepto_calibracion": 0.246
+        }
+      },
+      "curva_decision": [
+        {
+          "umbral_pt": 0.01,
+          "nb_modelo": 0.03049,
+          "nb_tratar_todos": 0.02744,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": 0.0297,
+          "nb_braden_14": 0.02483
+        },
+        {
+          "umbral_pt": 0.02,
+          "nb_modelo": 0.02661,
+          "nb_tratar_todos": 0.01751,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": 0.02231,
+          "nb_braden_14": 0.02207
+        },
+        {
+          "umbral_pt": 0.03,
+          "nb_modelo": 0.02347,
+          "nb_tratar_todos": 0.00739,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": 0.01477,
+          "nb_braden_14": 0.01926
+        },
+        {
+          "umbral_pt": 0.05,
+          "nb_modelo": 0.01909,
+          "nb_tratar_todos": -0.01351,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.00078,
+          "nb_braden_14": 0.01346
+        },
+        {
+          "umbral_pt": 0.075,
+          "nb_modelo": 0.01378,
+          "nb_tratar_todos": -0.0409,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.02117,
+          "nb_braden_14": 0.00586
+        },
+        {
+          "umbral_pt": 0.1,
+          "nb_modelo": 0.00841,
+          "nb_tratar_todos": -0.06982,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.0427,
+          "nb_braden_14": -0.00217
+        },
+        {
+          "umbral_pt": 0.15,
+          "nb_modelo": 0.00544,
+          "nb_tratar_todos": -0.13275,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.08954,
+          "nb_braden_14": -0.01963
+        },
+        {
+          "umbral_pt": 0.2,
+          "nb_modelo": 0.00379,
+          "nb_tratar_todos": -0.20354,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.14223,
+          "nb_braden_14": -0.03929
+        }
+      ]
+    },
+    "RF": {
+      "calibracion": {
+        "sin_calibrar": {
+          "brier": 0.0563,
+          "prob_media_predicha": 0.1588,
+          "fraccion_observada": 0.0372,
+          "pendiente_calibracion": 1.351,
+          "intercepto_calibracion": -1.556
+        },
+        "isotonica": {
+          "brier": 0.03207,
+          "prob_media_predicha": 0.0351,
+          "fraccion_observada": 0.0372,
+          "pendiente_calibracion": 0.845,
+          "intercepto_calibracion": -0.296
+        },
+        "platt": {
+          "brier": 0.03199,
+          "prob_media_predicha": 0.0348,
+          "fraccion_observada": 0.0372,
+          "pendiente_calibracion": 0.933,
+          "intercepto_calibracion": -0.086
+        }
+      },
+      "curva_decision": [
+        {
+          "umbral_pt": 0.01,
+          "nb_modelo": 0.03101,
+          "nb_tratar_todos": 0.02744,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": 0.0297,
+          "nb_braden_14": 0.02483
+        },
+        {
+          "umbral_pt": 0.02,
+          "nb_modelo": 0.02577,
+          "nb_tratar_todos": 0.01751,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": 0.02231,
+          "nb_braden_14": 0.02207
+        },
+        {
+          "umbral_pt": 0.03,
+          "nb_modelo": 0.02299,
+          "nb_tratar_todos": 0.00739,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": 0.01477,
+          "nb_braden_14": 0.01926
+        },
+        {
+          "umbral_pt": 0.05,
+          "nb_modelo": 0.01887,
+          "nb_tratar_todos": -0.01351,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.00078,
+          "nb_braden_14": 0.01346
+        },
+        {
+          "umbral_pt": 0.075,
+          "nb_modelo": 0.01099,
+          "nb_tratar_todos": -0.0409,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.02117,
+          "nb_braden_14": 0.00586
+        },
+        {
+          "umbral_pt": 0.1,
+          "nb_modelo": 0.00928,
+          "nb_tratar_todos": -0.06982,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.0427,
+          "nb_braden_14": -0.00217
+        },
+        {
+          "umbral_pt": 0.15,
+          "nb_modelo": 0.0056,
+          "nb_tratar_todos": -0.13275,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.08954,
+          "nb_braden_14": -0.01963
+        },
+        {
+          "umbral_pt": 0.2,
+          "nb_modelo": 0.0031,
+          "nb_tratar_todos": -0.20354,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.14223,
+          "nb_braden_14": -0.03929
+        }
+      ]
+    },
+    "LR": {
+      "calibracion": {
+        "sin_calibrar": {
+          "brier": 0.13187,
+          "prob_media_predicha": 0.2708,
+          "fraccion_observada": 0.0372,
+          "pendiente_calibracion": 0.726,
+          "intercepto_calibracion": -3.037
+        },
+        "isotonica": {
+          "brier": 0.03201,
+          "prob_media_predicha": 0.0318,
+          "fraccion_observada": 0.0372,
+          "pendiente_calibracion": 0.749,
+          "intercepto_calibracion": -0.424
+        },
+        "platt": {
+          "brier": 0.03184,
+          "prob_media_predicha": 0.0315,
+          "fraccion_observada": 0.0372,
+          "pendiente_calibracion": 0.878,
+          "intercepto_calibracion": -0.097
+        }
+      },
+      "curva_decision": [
+        {
+          "umbral_pt": 0.01,
+          "nb_modelo": 0.03069,
+          "nb_tratar_todos": 0.02744,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": 0.0297,
+          "nb_braden_14": 0.02483
+        },
+        {
+          "umbral_pt": 0.02,
+          "nb_modelo": 0.02736,
+          "nb_tratar_todos": 0.01751,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": 0.02231,
+          "nb_braden_14": 0.02207
+        },
+        {
+          "umbral_pt": 0.03,
+          "nb_modelo": 0.02366,
+          "nb_tratar_todos": 0.00739,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": 0.01477,
+          "nb_braden_14": 0.01926
+        },
+        {
+          "umbral_pt": 0.05,
+          "nb_modelo": 0.01757,
+          "nb_tratar_todos": -0.01351,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.00078,
+          "nb_braden_14": 0.01346
+        },
+        {
+          "umbral_pt": 0.075,
+          "nb_modelo": 0.01393,
+          "nb_tratar_todos": -0.0409,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.02117,
+          "nb_braden_14": 0.00586
+        },
+        {
+          "umbral_pt": 0.1,
+          "nb_modelo": 0.00933,
+          "nb_tratar_todos": -0.06982,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.0427,
+          "nb_braden_14": -0.00217
+        },
+        {
+          "umbral_pt": 0.15,
+          "nb_modelo": 0.0058,
+          "nb_tratar_todos": -0.13275,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.08954,
+          "nb_braden_14": -0.01963
+        },
+        {
+          "umbral_pt": 0.2,
+          "nb_modelo": 0.00304,
+          "nb_tratar_todos": -0.20354,
+          "nb_no_tratar": 0.0,
+          "nb_braden_18": -0.14223,
+          "nb_braden_14": -0.03929
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "n_test": 4359,
+  "n_positivos": 162,
+  "prevalencia": 0.0372,
+  "n_sin_braden": 33,
+  "pct_sin_braden": 0.76,
+  "ordenador_de_riesgo": {
+    "n": 4326,
+    "n_positivos": 161,
+    "prevalencia": 0.0372,
+    "auroc": 0.7958,
+    "auprc": 0.0976,
+    "auprc_lift": 2.62
+  },
+  "puntos_de_corte": [
+    {
+      "corte": "<= 18",
+      "tp": 161,
+      "fp": 3124,
+      "fn": 1,
+      "tn": 1073,
+      "sensibilidad": 0.9938,
+      "especificidad": 0.2557,
+      "vpp": 0.049,
+      "nne": 20.4,
+      "pct_alertados": 75.4
+    },
+    {
+      "corte": "<= 16",
+      "tp": 148,
+      "fp": 2123,
+      "fn": 14,
+      "tn": 2074,
+      "sensibilidad": 0.9136,
+      "especificidad": 0.4942,
+      "vpp": 0.0652,
+      "nne": 15.3,
+      "pct_alertados": 52.1
+    },
+    {
+      "corte": "<= 14",
+      "tp": 120,
+      "fp": 1165,
+      "fn": 42,
+      "tn": 3032,
+      "sensibilidad": 0.7407,
+      "especificidad": 0.7224,
+      "vpp": 0.0934,
+      "nne": 10.7,
+      "pct_alertados": 29.5
+    },
+    {
+      "corte": "<= 12",
+      "tp": 66,
+      "fp": 493,
+      "fn": 96,
+      "tn": 3704,
+      "sensibilidad": 0.4074,
+      "especificidad": 0.8825,
+      "vpp": 0.1181,
+      "nne": 8.5,
+      "pct_alertados": 12.8
+    }
+  ]
+}

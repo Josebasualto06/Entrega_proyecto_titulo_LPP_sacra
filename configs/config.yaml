@@ -1,0 +1,56 @@
+# Configuración central del pipeline LPP
+paths:
+  hosp:   "hosp"
+  icu:    "icu"
+  db:     "db/mimic4_lpp.duckdb"
+  splits: "data/splits"
+  results: "results"
+  models: "models"
+  # La partición está fijada a propósito: todas las versiones leen esta misma asignación.
+  split_assignment: "data/splits/split_assignment.csv"
+
+# Entrenamiento (fijado el 2026-11-09 por decisión del autor)
+entrenamiento:
+  n_jobs: 4                   # fijo y explícito; nunca -1, porque depende de la máquina
+  cv_folds: 5                 # GroupKFold por subject_id
+  cv_repeticiones: 5          # CV repetida 5 x 5 para el t corregido (decisión D6)
+  semillas_estabilidad: [42, 43, 44, 45, 46]
+  lr_max_iter: 2000           # unificado: train_baseline usaba 1000 y ablation_study 2000
+  # Índice de Charlson que entra al modelo (decisión D4 del autor; src/charlson.py):
+  #   actual | charlson_1987 | quan_2011 | ninguno
+  # "actual" deja charlson_score tal como lo calcula db_build.py.
+  # Decisión 2026-11-09: sin índice (M5 indistinguible de M3 en la etapa 1). Se corre además
+  # una variante de comparación con charlson_1987 (results/v2_1_charlson1987/).
+  indice_charlson: ninguno
+  # Qué información entra al modelo (decisión D7 del autor):
+  #   completo    todas las variables, incluida la información del alta
+  #   sin_dx_alta sin los cinco diagnósticos codificados al alta
+  #   estricto    solo lo disponible a las 48 h (sin estancia total ni diagnósticos de alta)
+  # Por defecto "completo"; la corrida del modelo principal usa LPP_VARIABLES=estricto.
+  conjunto_variables: completo
+
+# Modelo principal elegido por el autor el 2026-11-09 (D7 y D8). Lo leen la capa LLM y las figuras.
+modelo_principal:
+  algoritmo: XGB
+  variables: estricto
+  version_resultados: v2_1_estricto
+
+cohort:
+  min_age: 60                 # Solo pacientes >= 60 años
+  min_los_hours: 24           # LOS mínimo para que una LPP sea hospitalaria (excluye POA)
+  require_icu: true           # Solo admisiones con al menos 1 estancia UCI
+
+labels:
+  lpp_icd_prefix: "L89"      # ICD-10: Pressure ulcer of skin
+  icd_version: 10
+  first_event_only: true     # 1 LPP por paciente (primer evento)
+
+splits:
+  test_size: 0.15
+  val_size:  0.15
+  random_seed: 42
+  # Siempre se divide por subject_id para evitar data leakage
+
+features:
+  vitals_window_hours: 48    # Ventana de features a partir del ingreso UCI
+  labs_window_hours: 48

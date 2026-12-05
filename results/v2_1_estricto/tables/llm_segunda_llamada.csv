@@ -1,0 +1,4 @@
+grupo,casos,reportes,acciones_fuera_del_vocabulario,reportes_con_claves_repetidas,reportes_con_claves_repetidas_pct,acciones_media,reportes_con_1,reportes_con_2,reportes_con_3,permitidas_media,casos_con_mismas_acciones,casos_comparados,casos_con_mismas_acciones_pct,ic_inf,ic_sup,jaccard_medio
+Todos,200,600,0,0,0.0,1.9,60,540,0,3.02,191,200,95.5,91.7,97.6,0.98
+Con alerta,136,408,0,0,0.0,1.99,6,402,0,3.3,127,136,93.4,87.9,96.5,0.971
+Sin alerta,64,192,0,0,0.0,1.72,54,138,0,2.42,64,64,100.0,94.3,100.0,1.0

@@ -1,0 +1,10 @@
+bloque,disponible_a_48h,variables
+Administrativa,sí,9
+Comorbilidades CIE-10 (Charlson),"sí, con calificación",17
+Comorbilidades CIE-10 (riesgo de LPP),no verificable,5
+Demografía,sí,5
+Escala de Braden,sí,20
+Estancia,no,2
+Laboratorio,sí,99
+Signos vitales,sí,81
+TOTAL,,238

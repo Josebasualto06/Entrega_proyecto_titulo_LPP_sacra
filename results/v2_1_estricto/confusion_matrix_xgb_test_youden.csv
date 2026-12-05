@@ -1,0 +1,2 @@
+﻿model,threshold_type,threshold,tn,fp,fn,tp,specificity,sensitivity_recall,precision_ppv,npv,f1,n_total,n_positive,n_negative
+XGB,Youden,0.0242,2483,1714,15,147,0.591613,0.907407,0.07899,0.993995,0.145329,4359,162,4197

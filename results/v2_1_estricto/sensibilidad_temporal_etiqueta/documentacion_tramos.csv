@@ -1,0 +1,11 @@
+target_sacro,tramo,admisiones
+0,antes del ingreso a UCI,94
+0,0-6 h,1457
+0,6-24 h,269
+0,24-48 h,132
+0,después de 48 h,887
+1,antes del ingreso a UCI,39
+1,0-6 h,610
+1,6-24 h,80
+1,24-48 h,28
+1,después de 48 h,128

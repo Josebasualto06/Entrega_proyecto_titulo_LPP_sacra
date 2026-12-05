@@ -1,0 +1,31 @@
+{
+  "fecha": "2026-11-17T00:47:10",
+  "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "nucleos_logicos": 16,
+  "sistema_operativo": "Windows 11",
+  "python": "3.13.2",
+  "ollama": "ollama version is 0.40.16",
+  "ollama_ps": "NAME         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma3:4b    a2af6cc3eb7f    2.9 GB    100% CPU     4096       llamacpp    4 minutes from now",
+  "modelo": "gemma3:4b",
+  "temperatura": 0.1,
+  "repeat_penalty": 1.2,
+  "num_ctx": 4096,
+  "num_predict": 200,
+  "top_k": "valor del modelo",
+  "top_p": "valor del modelo",
+  "semillas": [
+    42,
+    43,
+    44
+  ],
+  "semilla_regeneracion": "semilla + 1000",
+  "semilla_muestra": 42,
+  "n_positivos": 100,
+  "n_negativos": 100,
+  "ejecuciones_por_caso": 3,
+  "reportes": 600,
+  "segundos_por_reporte_media": 35.04,
+  "segundos_por_reporte_mediana": 21.36,
+  "segundos_por_reporte_p95": 34.21,
+  "horas_totales_generacion": 5.84
+}

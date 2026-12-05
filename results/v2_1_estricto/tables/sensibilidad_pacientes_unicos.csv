@@ -1,0 +1,5 @@
+conjunto,modelo,n_admisiones,n_pacientes,positivos,prevalencia,auroc,auprc,razon_auprc_prevalencia
+todas las admisiones,M3 (modelo principal),4359,3577,162,0.0372,0.8525,0.2452,6.6
+todas las admisiones,M1 (solo Braden),4359,3577,162,0.0372,0.8024,0.173,4.65
+primera admisión de cada paciente,M3 (modelo principal),3577,3577,106,0.0296,0.8576,0.2415,8.15
+primera admisión de cada paciente,M1 (solo Braden),3577,3577,106,0.0296,0.8191,0.1616,5.45

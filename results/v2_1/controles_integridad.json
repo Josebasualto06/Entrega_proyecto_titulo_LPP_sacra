@@ -1,0 +1,8 @@
+{
+  "xgb_m3_identico_a_xgb_baseline": true,
+  "auprc_publicado": 0.2415,
+  "auprc_completo_sensibilidad": 0.2415,
+  "un_solo_modelo_completo": true,
+  "xgb_scale_pos_weight": 26.536784741144412,
+  "xgb_n_jobs": 4
+}

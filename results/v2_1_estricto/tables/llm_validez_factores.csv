@@ -1,0 +1,5 @@
+regla,correcto,invertido,omitido
+INVERTIDO,5,42,1
+correcto,180,0,6
+no_mencionado,0,0,62
+sin_verbo,4,0,0

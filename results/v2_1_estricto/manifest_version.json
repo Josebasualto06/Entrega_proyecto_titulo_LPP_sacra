@@ -1,0 +1,787 @@
+{
+  "version": "v2_1_estricto",
+  "indice_charlson": "ninguno",
+  "conjunto_variables": "estricto",
+  "commit_de_codigo": "f2887e4",
+  "generado": "2026-11-10T08:52:47",
+  "pasos": [
+    {
+      "paso": "export_splits.py",
+      "inicio": "2026-11-09T23:42:36",
+      "segundos": 8.2,
+      "codigo_salida": 0
+    },
+    {
+      "paso": "train_baseline.py",
+      "inicio": "2026-11-09T23:42:44",
+      "segundos": 666.1,
+      "codigo_salida": 0
+    },
+    {
+      "paso": "ablation_study.py",
+      "inicio": "2026-11-09T23:53:50",
+      "segundos": 29619.8,
+      "codigo_salida": 0
+    },
+    {
+      "paso": "shap_analysis.py",
+      "inicio": "2026-11-10T08:07:30",
+      "segundos": 15.5,
+      "codigo_salida": 0
+    },
+    {
+      "paso": "shap_analysis_multi.py",
+      "inicio": "2026-11-10T08:07:46",
+      "segundos": 59.5,
+      "codigo_salida": 0
+    },
+    {
+      "paso": "braden_clinico.py",
+      "inicio": "2026-11-10T08:08:45",
+      "segundos": 2.6,
+      "codigo_salida": 0
+    },
+    {
+      "paso": "calibracion_utilidad.py",
+      "inicio": "2026-11-10T08:08:48",
+      "segundos": 3.2,
+      "codigo_salida": 0
+    },
+    {
+      "paso": "sensibilidad_temporal.py",
+      "inicio": "2026-11-10T08:08:51",
+      "segundos": 27.5,
+      "codigo_salida": 0
+    },
+    {
+      "paso": "generate_confusion_matrices.py",
+      "inicio": "2026-11-10T08:09:18",
+      "segundos": 4.0,
+      "codigo_salida": 0
+    },
+    {
+      "paso": "contraste_pareado_corregido.py",
+      "inicio": "2026-11-10T08:09:22",
+      "segundos": 2.8,
+      "codigo_salida": 0
+    },
+    {
+      "paso": "estabilidad_modelos.py",
+      "inicio": "2026-11-10T08:09:25",
+      "segundos": 2584.6,
+      "codigo_salida": 0
+    },
+    {
+      "paso": "variables_entrada.py",
+      "inicio": "2026-11-10T08:52:30",
+      "segundos": 13.7,
+      "codigo_salida": 0
+    }
+  ],
+  "archivos": [
+    {
+      "ruta": "results/v2_1_estricto/ablation_braden.json",
+      "version": "v2_1_estricto",
+      "sha256": "797d0adf29251328",
+      "bytes": 29308,
+      "modificado": "2026-11-10T08:07:29",
+      "script": "ablation_study.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/ablation_table.csv",
+      "version": "v2_1_estricto",
+      "sha256": "e371a37840f4fb9b",
+      "bytes": 1165,
+      "modificado": "2026-11-10T08:07:29",
+      "script": "ablation_study.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/atribucion_resumen.json",
+      "version": "v2_1_estricto",
+      "sha256": "72cf7d6d7e063f10",
+      "bytes": 1819,
+      "modificado": "2026-11-10T08:09:51",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/braden_clinico_cortes.csv",
+      "version": "v2_1_estricto",
+      "sha256": "47ef97895eab7909",
+      "bytes": 286,
+      "modificado": "2026-11-10T08:08:48",
+      "script": "braden_clinico.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/braden_clinico_test.json",
+      "version": "v2_1_estricto",
+      "sha256": "391db42e339ed0a0",
+      "bytes": 1304,
+      "modificado": "2026-11-10T08:08:48",
+      "script": "braden_clinico.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/calibracion_utilidad.json",
+      "version": "v2_1_estricto",
+      "sha256": "16cf0980a62c7334",
+      "bytes": 7962,
+      "modificado": "2026-11-10T08:08:51",
+      "script": "calibracion_utilidad.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/confusion_matrices_test.csv",
+      "version": "v2_1_estricto",
+      "sha256": "abd1eb87896b4406",
+      "bytes": 668,
+      "modificado": "2026-11-10T08:09:21",
+      "script": "generate_confusion_matrices.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/confusion_matrix_xgb_test_youden.csv",
+      "version": "v2_1_estricto",
+      "sha256": "44abdedce4e61093",
+      "bytes": 223,
+      "modificado": "2026-11-10T08:09:21",
+      "script": "generate_confusion_matrices.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/controles_integridad.json",
+      "version": "v2_1_estricto",
+      "sha256": "9398134879b54040",
+      "bytes": 221,
+      "modificado": "2026-11-10T08:52:46",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/cv_repetida_folds.json",
+      "version": "v2_1_estricto",
+      "sha256": "116a259977ce47fb",
+      "bytes": 9996,
+      "modificado": "2026-11-10T08:46:04",
+      "script": "estabilidad_modelos.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/feature_importances.csv",
+      "version": "v2_1_estricto",
+      "sha256": "54ca22aeaad31a26",
+      "bytes": 18350,
+      "modificado": "2026-11-09T23:53:50",
+      "script": "train_baseline.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/figs/shap_bar.png",
+      "version": "v2_1_estricto",
+      "sha256": "98096f9b77792932",
+      "bytes": 70537,
+      "modificado": "2026-11-10T08:07:41",
+      "script": "shap_analysis.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/figs/shap_beeswarm.png",
+      "version": "v2_1_estricto",
+      "sha256": "b13fdb8772218127",
+      "bytes": 158998,
+      "modificado": "2026-11-10T08:07:40",
+      "script": "shap_analysis.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/figs/shap_dep_albumin_last.png",
+      "version": "v2_1_estricto",
+      "sha256": "88700ad39c7af3f6",
+      "bytes": 65106,
+      "modificado": "2026-11-10T08:07:45",
+      "script": "shap_analysis.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/figs/shap_dep_braden_total.png",
+      "version": "v2_1_estricto",
+      "sha256": "4fcbddc5fd3ab4fc",
+      "bytes": 76307,
+      "modificado": "2026-11-10T08:07:44",
+      "script": "shap_analysis.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/figs/shap_waterfall_tp1.png",
+      "version": "v2_1_estricto",
+      "sha256": "b29e010def281190",
+      "bytes": 98037,
+      "modificado": "2026-11-10T08:07:42",
+      "script": "shap_analysis.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/figs/shap_waterfall_tp2.png",
+      "version": "v2_1_estricto",
+      "sha256": "2538175f95acb259",
+      "bytes": 93656,
+      "modificado": "2026-11-10T08:07:42",
+      "script": "shap_analysis.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/figs/shap_waterfall_tp3.png",
+      "version": "v2_1_estricto",
+      "sha256": "4891b8f3438e848a",
+      "bytes": 98098,
+      "modificado": "2026-11-10T08:07:42",
+      "script": "shap_analysis.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/figs/shap_waterfall_tp4.png",
+      "version": "v2_1_estricto",
+      "sha256": "778120be480e53dc",
+      "bytes": 97099,
+      "modificado": "2026-11-10T08:07:43",
+      "script": "shap_analysis.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/figures/confusion_matrices_test.png",
+      "version": "v2_1_estricto",
+      "sha256": "3db160d6386a9474",
+      "bytes": 125625,
+      "modificado": "2026-11-10T08:09:22",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/barrido/payloads/24214917.json",
+      "version": "v2_1_estricto",
+      "sha256": "18e19f67679fbb5d",
+      "bytes": 3109,
+      "modificado": "2026-11-10T08:15:27",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/barrido/payloads/26329173.json",
+      "version": "v2_1_estricto",
+      "sha256": "7afbfd7293f70431",
+      "bytes": 2882,
+      "modificado": "2026-11-10T08:30:32",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/barrido/payloads/26580032.json",
+      "version": "v2_1_estricto",
+      "sha256": "da3d55efc63c23ca",
+      "bytes": 3449,
+      "modificado": "2026-11-10T08:09:37",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/barrido/payloads/27491520.json",
+      "version": "v2_1_estricto",
+      "sha256": "73f2849ef2ef97eb",
+      "bytes": 3129,
+      "modificado": "2026-11-10T08:25:55",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/barrido/payloads/29316928.json",
+      "version": "v2_1_estricto",
+      "sha256": "54636b343622db79",
+      "bytes": 2757,
+      "modificado": "2026-11-10T08:21:13",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/barrido_temperatura.csv",
+      "version": "v2_1_estricto",
+      "sha256": "35e6b6ac0c1a0548",
+      "bytes": 124370,
+      "modificado": "2026-11-10T08:35:16",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/calibradores.json",
+      "version": "v2_1_estricto",
+      "sha256": "545a0a3072f1d550",
+      "bytes": 934,
+      "modificado": "2026-11-10T08:09:13",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/determinismo_por_caso.csv",
+      "version": "v2_1_estricto",
+      "sha256": "94a7128139004818",
+      "bytes": 700,
+      "modificado": "2026-11-10T08:37:27",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/experimento_semilla.csv",
+      "version": "v2_1_estricto",
+      "sha256": "db078f62f91302e2",
+      "bytes": 145,
+      "modificado": "2026-11-10T08:37:27",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/figs/llm_cobertura.pdf",
+      "version": "v2_1_estricto",
+      "sha256": "46b7037b26742904",
+      "bytes": 12766,
+      "modificado": "2026-11-10T08:37:30",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/figs/llm_cobertura.png",
+      "version": "v2_1_estricto",
+      "sha256": "10a2c620301f094f",
+      "bytes": 31746,
+      "modificado": "2026-11-10T08:37:29",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/figs/llm_determinismo.pdf",
+      "version": "v2_1_estricto",
+      "sha256": "27feaf6effc784e5",
+      "bytes": 17113,
+      "modificado": "2026-11-10T08:37:29",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/figs/llm_determinismo.png",
+      "version": "v2_1_estricto",
+      "sha256": "5cd10a6883b92c4a",
+      "bytes": 51872,
+      "modificado": "2026-11-10T08:37:29",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/figs/llm_fidelidad_numerica.pdf",
+      "version": "v2_1_estricto",
+      "sha256": "fc111e54301967b5",
+      "bytes": 14457,
+      "modificado": "2026-11-10T08:37:29",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/figs/llm_fidelidad_numerica.png",
+      "version": "v2_1_estricto",
+      "sha256": "c33b953871a77721",
+      "bytes": 34525,
+      "modificado": "2026-11-10T08:37:29",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/figs/llm_inversion.pdf",
+      "version": "v2_1_estricto",
+      "sha256": "c6821bad09f6abde",
+      "bytes": 12521,
+      "modificado": "2026-11-10T08:37:29",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/figs/llm_inversion.png",
+      "version": "v2_1_estricto",
+      "sha256": "dbebebeef8ec5a73",
+      "bytes": 30017,
+      "modificado": "2026-11-10T08:37:29",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/seleccion_casos_v2.csv",
+      "version": "v2_1_estricto",
+      "sha256": "6ea89b13ba7ec919",
+      "bytes": 549,
+      "modificado": "2026-11-10T08:09:16",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/llm/seleccion_casos_v2.md",
+      "version": "v2_1_estricto",
+      "sha256": "8f86e234220d5625",
+      "bytes": 1029,
+      "modificado": "2026-11-10T08:09:16",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/logs/ablation_study.log",
+      "version": "v2_1_estricto",
+      "sha256": "e883d48e38f59be9",
+      "bytes": 13537,
+      "modificado": "2026-11-10T08:07:30",
+      "script": "correr_lote_v2_1.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/logs/braden_clinico.log",
+      "version": "v2_1_estricto",
+      "sha256": "d13bd85ff8d1b092",
+      "bytes": 1089,
+      "modificado": "2026-11-10T08:08:48",
+      "script": "correr_lote_v2_1.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/logs/calibracion_utilidad.log",
+      "version": "v2_1_estricto",
+      "sha256": "ac74d64529a8a74a",
+      "bytes": 4270,
+      "modificado": "2026-11-10T08:08:51",
+      "script": "correr_lote_v2_1.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/logs/contraste_pareado_corregido.log",
+      "version": "v2_1_estricto",
+      "sha256": "6292abf637d5129a",
+      "bytes": 487,
+      "modificado": "2026-11-10T08:09:25",
+      "script": "correr_lote_v2_1.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/logs/estabilidad_modelos.log",
+      "version": "v2_1_estricto",
+      "sha256": "1b6bde3f6faf3cf5",
+      "bytes": 665,
+      "modificado": "2026-11-10T08:52:29",
+      "script": "correr_lote_v2_1.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/logs/export_splits.log",
+      "version": "v2_1_estricto",
+      "sha256": "bc2aa7acded8002c",
+      "bytes": 10961,
+      "modificado": "2026-11-09T23:42:44",
+      "script": "correr_lote_v2_1.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/logs/generate_confusion_matrices.log",
+      "version": "v2_1_estricto",
+      "sha256": "c5aee8c144e8d801",
+      "bytes": 1419,
+      "modificado": "2026-11-10T08:09:22",
+      "script": "correr_lote_v2_1.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/logs/sensibilidad_temporal.log",
+      "version": "v2_1_estricto",
+      "sha256": "0be30ad2b3c47c58",
+      "bytes": 2459,
+      "modificado": "2026-11-10T08:09:18",
+      "script": "correr_lote_v2_1.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/logs/shap_analysis.log",
+      "version": "v2_1_estricto",
+      "sha256": "a8b6f9f7d8fc17a1",
+      "bytes": 3842,
+      "modificado": "2026-11-10T08:07:45",
+      "script": "correr_lote_v2_1.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/logs/shap_analysis_multi.log",
+      "version": "v2_1_estricto",
+      "sha256": "335326f7fac61d53",
+      "bytes": 1160,
+      "modificado": "2026-11-10T08:08:45",
+      "script": "correr_lote_v2_1.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/logs/train_baseline.log",
+      "version": "v2_1_estricto",
+      "sha256": "7a96eee7f3f5d76a",
+      "bytes": 8989,
+      "modificado": "2026-11-09T23:53:50",
+      "script": "correr_lote_v2_1.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/logs/variables_entrada.log",
+      "version": "v2_1_estricto",
+      "sha256": "f475eff9f75198d6",
+      "bytes": 256,
+      "modificado": "2026-11-10T08:52:43",
+      "script": "correr_lote_v2_1.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/metrics_baseline.json",
+      "version": "v2_1_estricto",
+      "sha256": "08525869aa56e199",
+      "bytes": 8116,
+      "modificado": "2026-11-09T23:53:50",
+      "script": "train_baseline.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/model_comparison_test.csv",
+      "version": "v2_1_estricto",
+      "sha256": "ea04d8f00424a045",
+      "bytes": 165,
+      "modificado": "2026-11-09T23:53:50",
+      "script": "train_baseline.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/sensibilidad_temporal.csv",
+      "version": "v2_1_estricto",
+      "sha256": "64099131b1e7c576",
+      "bytes": 286,
+      "modificado": "2026-11-10T08:09:18",
+      "script": "sensibilidad_temporal.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/sensibilidad_temporal.json",
+      "version": "v2_1_estricto",
+      "sha256": "83e666b460a812ac",
+      "bytes": 6549,
+      "modificado": "2026-11-10T08:09:18",
+      "script": "sensibilidad_temporal.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/shap_values_sacro.parquet",
+      "version": "v2_1_estricto",
+      "sha256": "2617ae2d625e61d2",
+      "bytes": 5024624,
+      "modificado": "2026-11-10T08:07:38",
+      "script": "shap_analysis.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/shap_values_sacro_lr.parquet",
+      "version": "v2_1_estricto",
+      "sha256": "c736ce114938b371",
+      "bytes": 1334275,
+      "modificado": "2026-11-10T08:07:49",
+      "script": "shap_analysis_multi.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/shap_values_sacro_rf.parquet",
+      "version": "v2_1_estricto",
+      "sha256": "3f592ba13a646b33",
+      "bytes": 9250872,
+      "modificado": "2026-11-10T08:08:43",
+      "script": "shap_analysis_multi.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/shap_values_sacro_xgb.parquet",
+      "version": "v2_1_estricto",
+      "sha256": "a91ddd71ab5de81c",
+      "bytes": 5024584,
+      "modificado": "2026-11-10T08:08:45",
+      "script": "shap_analysis_multi.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/table1_cohorte.csv",
+      "version": "v2_1_estricto",
+      "sha256": "1d39bff3df011fa5",
+      "bytes": 1224,
+      "modificado": "2026-11-09T23:53:50",
+      "script": "train_baseline.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/admission_type_frecuencias.csv",
+      "version": "v2_1_estricto",
+      "sha256": "7d5220eeeacee189",
+      "bytes": 385,
+      "modificado": "2026-11-10T08:52:43",
+      "script": "variables_entrada.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/atribucion_solapamiento.csv",
+      "version": "v2_1_estricto",
+      "sha256": "917a1cf98dc770b7",
+      "bytes": 149,
+      "modificado": "2026-11-10T08:09:51",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/atribucion_top_global.csv",
+      "version": "v2_1_estricto",
+      "sha256": "f8d70f8b92617bda",
+      "bytes": 1604,
+      "modificado": "2026-11-10T08:09:49",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/auditoria_fuga_columnas.csv",
+      "version": "v2_1_estricto",
+      "sha256": "5b3f56fe20ea71c0",
+      "bytes": 2883,
+      "modificado": "2026-11-10T08:52:43",
+      "script": "variables_entrada.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/barrido_n_jobs.csv",
+      "version": "v2_1_estricto",
+      "sha256": "70c742b59d3537a1",
+      "bytes": 451,
+      "modificado": "2026-11-10T08:52:29",
+      "script": "estabilidad_modelos.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/colinealidad_lr_pares.csv",
+      "version": "v2_1_estricto",
+      "sha256": "8fa8d4ff633bd521",
+      "bytes": 3087,
+      "modificado": "2026-11-10T08:09:51",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/contraste_cv_repetida.csv",
+      "version": "v2_1_estricto",
+      "sha256": "518f96ee204de037",
+      "bytes": 1911,
+      "modificado": "2026-11-10T08:46:04",
+      "script": "estabilidad_modelos.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/contraste_pareado_corregido.csv",
+      "version": "v2_1_estricto",
+      "sha256": "10a43497e50bd65c",
+      "bytes": 3222,
+      "modificado": "2026-11-10T08:09:25",
+      "script": "contraste_pareado_corregido.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/contraste_pareado_corregido_folds.json",
+      "version": "v2_1_estricto",
+      "sha256": "8d9448f8f30a3373",
+      "bytes": 3862,
+      "modificado": "2026-11-10T08:09:25",
+      "script": "contraste_pareado_corregido.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/discrepancia_modelos.csv",
+      "version": "v2_1_estricto",
+      "sha256": "b72c2a8fbbdd5aa5",
+      "bytes": 161,
+      "modificado": "2026-11-10T08:09:51",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/estabilidad_modelos_resumen.csv",
+      "version": "v2_1_estricto",
+      "sha256": "54e1dea63d19cb43",
+      "bytes": 814,
+      "modificado": "2026-11-10T08:52:06",
+      "script": "estabilidad_modelos.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/estabilidad_modelos_semillas.csv",
+      "version": "v2_1_estricto",
+      "sha256": "57e7bef40f9ffab6",
+      "bytes": 1234,
+      "modificado": "2026-11-10T08:52:06",
+      "script": "estabilidad_modelos.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/llm_evaluacion.csv",
+      "version": "v2_1_estricto",
+      "sha256": "c6f48f0df2767863",
+      "bytes": 699,
+      "modificado": "2026-11-10T08:37:27",
+      "script": ""
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/variables_entrada.csv",
+      "version": "v2_1_estricto",
+      "sha256": "13fe06d04b37330e",
+      "bytes": 44275,
+      "modificado": "2026-11-10T08:52:43",
+      "script": "variables_entrada.py"
+    },
+    {
+      "ruta": "results/v2_1_estricto/tables/variables_entrada_resumen.csv",
+      "version": "v2_1_estricto",
+      "sha256": "a6685466ffaf7cc0",
+      "bytes": 218,
+      "modificado": "2026-11-10T08:52:43",
+      "script": "variables_entrada.py"
+    },
+    {
+      "ruta": "models/v2_1_estricto/lr_baseline.pkl",
+      "version": "v2_1_estricto",
+      "sha256": "27f11196a69111aa",
+      "bytes": 5535,
+      "modificado": "2026-11-09T23:52:52",
+      "script": "train_baseline.py"
+    },
+    {
+      "ruta": "models/v2_1_estricto/platt_lr.pkl",
+      "version": "v2_1_estricto",
+      "sha256": "47111d80635fe44f",
+      "bytes": 864,
+      "modificado": "2026-11-10T08:09:13",
+      "script": ""
+    },
+    {
+      "ruta": "models/v2_1_estricto/platt_rf.pkl",
+      "version": "v2_1_estricto",
+      "sha256": "211416eb5f24763d",
+      "bytes": 864,
+      "modificado": "2026-11-10T08:09:13",
+      "script": ""
+    },
+    {
+      "ruta": "models/v2_1_estricto/platt_xgb.pkl",
+      "version": "v2_1_estricto",
+      "sha256": "ac3af92c55afa5fe",
+      "bytes": 857,
+      "modificado": "2026-11-10T08:09:13",
+      "script": ""
+    },
+    {
+      "ruta": "models/v2_1_estricto/rf_baseline.pkl",
+      "version": "v2_1_estricto",
+      "sha256": "181b82b5c7825a78",
+      "bytes": 7243091,
+      "modificado": "2026-11-09T23:53:19",
+      "script": "train_baseline.py"
+    },
+    {
+      "ruta": "models/v2_1_estricto/xgb_baseline.pkl",
+      "version": "v2_1_estricto",
+      "sha256": "bd5a7b229c059f6d",
+      "bytes": 984887,
+      "modificado": "2026-11-09T23:53:50",
+      "script": "train_baseline.py"
+    },
+    {
+      "ruta": "models/v2_1_estricto/xgb_m3.pkl",
+      "version": "v2_1_estricto",
+      "sha256": "bd5a7b229c059f6d",
+      "bytes": 984887,
+      "modificado": "2026-11-10T00:03:14",
+      "script": "ablation_study.py"
+    },
+    {
+      "ruta": "data/splits_v2_1_estricto/feature_list.json",
+      "version": "v2_1_estricto",
+      "sha256": "00f36d2838777e1c",
+      "bytes": 4793,
+      "modificado": "2026-11-09T23:42:44",
+      "script": "export_splits.py"
+    },
+    {
+      "ruta": "data/splits_v2_1_estricto/preprocessing.pkl",
+      "version": "v2_1_estricto",
+      "sha256": "752c1f16a7488152",
+      "bytes": 17092,
+      "modificado": "2026-11-09T23:42:44",
+      "script": "export_splits.py"
+    },
+    {
+      "ruta": "data/splits_v2_1_estricto/splits_summary.csv",
+      "version": "v2_1_estricto",
+      "sha256": "85715dd1b5751f1e",
+      "bytes": 121,
+      "modificado": "2026-11-09T23:42:44",
+      "script": "export_splits.py"
+    },
+    {
+      "ruta": "data/splits_v2_1_estricto/test.parquet",
+      "version": "v2_1_estricto",
+      "sha256": "74fdee10f2ee35cd",
+      "bytes": 1839493,
+      "modificado": "2026-11-09T23:42:44",
+      "script": "export_splits.py"
+    },
+    {
+      "ruta": "data/splits_v2_1_estricto/train.parquet",
+      "version": "v2_1_estricto",
+      "sha256": "357dddc881b8733f",
+      "bytes": 6661196,
+      "modificado": "2026-11-09T23:42:43",
+      "script": "export_splits.py"
+    },
+    {
+      "ruta": "data/splits_v2_1_estricto/val.parquet",
+      "version": "v2_1_estricto",
+      "sha256": "e2ea50ed08c69546",
+      "bytes": 1825284,
+      "modificado": "2026-11-09T23:42:43",
+      "script": "export_splits.py"
+    }
+  ]
+}

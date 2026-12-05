@@ -1,0 +1,15 @@
+comparacion,pregunta,metrica,media_a,media_b,diferencia_media,t_sin_corregir,p_sin_corregir,t_corregido,p_corregido,ic95_cor_inf,ic95_cor_sup,gl,k_total,razon_n2_n1
+XGB_M3 vs XGB_M1_Braden,hipótesis central,AUPRC,0.2212,0.1597,0.0615,12.125,0.0,4.503,0.0001,0.0333,0.0897,24,25,0.25
+XGB_M3 vs XGB_M1_Braden,hipótesis central,AUROC,0.8398,0.7929,0.047,12.653,0.0,4.699,0.0001,0.0263,0.0676,24,25,0.25
+XGB_M3 vs Braden_crudo,frente a la práctica clínica,AUPRC,0.2212,0.1024,0.1187,23.534,0.0,8.74,0.0,0.0907,0.1467,24,25,0.25
+XGB_M3 vs Braden_crudo,frente a la práctica clínica,AUROC,0.8398,0.7918,0.0481,17.752,0.0,6.593,0.0,0.033,0.0631,24,25,0.25
+XGB_M1_Braden vs Braden_crudo,cuánto aporta modelar la escala,AUPRC,0.1597,0.1024,0.0572,11.041,0.0,4.1,0.0004,0.0284,0.086,24,25,0.25
+XGB_M1_Braden vs Braden_crudo,cuánto aporta modelar la escala,AUROC,0.7929,0.7918,0.0011,0.372,0.713,0.138,0.8912,-0.0159,0.0181,24,25,0.25
+XGB_M3 vs XGB_M8_sinDxAlta,costo de quitar los diagnósticos de alta,AUPRC,0.2212,0.2212,0.0,inf,0.0,inf,0.0,0.0,0.0,24,25,0.25
+XGB_M3 vs XGB_M8_sinDxAlta,costo de quitar los diagnósticos de alta,AUROC,0.8398,0.8398,0.0,inf,0.0,inf,0.0,0.0,0.0,24,25,0.25
+XGB_M3 vs LR_M3,selección de algoritmo,AUPRC,0.2212,0.2278,-0.0067,-1.889,0.071,-0.702,0.4897,-0.0262,0.0129,24,25,0.25
+XGB_M3 vs LR_M3,selección de algoritmo,AUROC,0.8398,0.8386,0.0012,0.627,0.5365,0.233,0.8178,-0.0097,0.0122,24,25,0.25
+XGB_M3 vs RF_M3,selección de algoritmo,AUPRC,0.2212,0.2269,-0.0058,-1.135,0.2675,-0.422,0.677,-0.034,0.0225,24,25,0.25
+XGB_M3 vs RF_M3,selección de algoritmo,AUROC,0.8398,0.8549,-0.0151,-7.699,0.0,-2.86,0.0086,-0.026,-0.0042,24,25,0.25
+RF_M3 vs LR_M3,selección de algoritmo,AUPRC,0.2269,0.2278,-0.0009,-0.164,0.8712,-0.061,0.952,-0.0308,0.029,24,25,0.25
+RF_M3 vs LR_M3,selección de algoritmo,AUROC,0.8549,0.8386,0.0163,8.81,0.0,3.272,0.0032,0.006,0.0266,24,25,0.25

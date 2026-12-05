@@ -1,0 +1,35 @@
+variable,sin_lpp_sacra,con_lpp_sacra,faltantes_sin_pct,faltantes_con_pct,p,prueba
+Edad (años),73 [67--81],75 [68--83],0.0,0.0,8.882746518172853e-08,Mann-Whitney U
+Grupo etario 60-74,54.8 %,49.0 %,,,0.00022870345060383405,chi cuadrado 3 x 2
+Grupo etario 75-84,28.7 %,30.6 %,,,0.00022870345060383405,chi cuadrado 3 x 2
+Grupo etario 85 o más,16.5 %,20.4 %,,,0.00022870345060383405,chi cuadrado 3 x 2
+Sexo femenino,44.3 %,44.2 %,,,0.9950096058570578,chi cuadrado
+Puntaje total,16 [14--19],13 [11--15],0.8,0.9,8.614947681003517e-235,Mann-Whitney U
+Albúmina (g/dL),"3,1 [2,7--3,5]","2,6 [2,3--3,0]",65.7,50.3,1.3900898009674138e-54,Mann-Whitney U
+Hemoglobina (g/dL),"9,8 [8,5--11,5]","8,8 [7,9--10,0]",1.2,1.2,1.029345900119599e-59,Mann-Whitney U
+Creatinina (mg/dL),"1,00 [0,70--1,50]","1,20 [0,73--2,20]",1.2,1.1,1.0543923376515966e-11,Mann-Whitney U
+Lactato (mmol/L),"1,5 [1,1--2,0]","1,5 [1,1--1,9]",39.2,23.6,0.19323115209313846,Mann-Whitney U
+Infarto agudo de miocardio,21.9 %,23.9 %,,,0.14002722093475584,chi cuadrado
+Insuficiencia cardíaca,33.7 %,46.6 %,,,1.5054704768645696e-17,chi cuadrado
+Enfermedad vascular periférica,12.6 %,15.0 %,,,0.022902459389211812,chi cuadrado
+Enfermedad cerebrovascular,21.3 %,21.2 %,,,0.943421617906418,chi cuadrado
+Demencia,14.1 %,26.9 %,,,4.146283969726143e-30,chi cuadrado
+Enfermedad pulmonar obstructiva crónica,24.9 %,25.6 %,,,0.6593381325687787,chi cuadrado
+Enfermedad del tejido conectivo,3.8 %,4.8 %,,,0.08668504976567676,chi cuadrado
+Úlcera péptica,2.8 %,4.5 %,,,0.0026638349729347865,chi cuadrado
+Enfermedad hepática leve,6.2 %,8.5 %,,,0.0037796928136116636,chi cuadrado
+Diabetes sin complicaciones,13.7 %,12.5 %,,,0.2827791707982107,chi cuadrado
+Diabetes con complicaciones,22.1 %,36.7 %,,,6.316234323475024e-28,chi cuadrado
+Hemiplejía,7.6 %,9.6 %,,,0.021564231136873245,chi cuadrado
+Enfermedad renal,27.3 %,41.7 %,,,4.584079146704607e-24,chi cuadrado
+Neoplasia,11.6 %,11.1 %,,,0.6574514912893239,chi cuadrado
+Enfermedad hepática moderada o grave,3.6 %,5.1 %,,,0.014893409376635377,chi cuadrado
+Tumor sólido metastásico,6.7 %,7.8 %,,,0.16336424574425723,chi cuadrado
+VIH/sida,0.2 %,0.9 %,,,0.00024152250899368852,chi cuadrado
+Sepsis,18.4 %,54.3 %,,,3.939863177232122e-178,chi cuadrado
+Desnutrición,13.8 %,40.5 %,,,3.0423850114871615e-124,chi cuadrado
+Anemia,53.2 %,68.3 %,,,1.2590895105776456e-21,chi cuadrado
+Coagulopatía,26.2 %,38.2 %,,,1.3305214664867594e-17,chi cuadrado
+Incontinencia,13.6 %,30.0 %,,,1.0468276408436172e-49,chi cuadrado
+Estancia hospitalaria (días),"7,7 [4,7--13,1]","14,5 [7,7--26,6]",0.0,0.0,1.5900683657066952e-99,Mann-Whitney U
+Estancia en UCI (días),"2,3 [1,3--4,7]","4,0 [2,0--10,5]",0.0,0.0,2.952119958624454e-54,Mann-Whitney U

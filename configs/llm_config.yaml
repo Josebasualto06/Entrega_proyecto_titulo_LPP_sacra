@@ -1,0 +1,148 @@
+# Configuración del cliente LLM local (Ollama) — Proyecto de Título
+# Ningún valor va hardcodeado en el cliente: la Fase 5 (test de reproducibilidad)
+# y el análisis de sensibilidad necesitan poder variar estos parámetros sin tocar código.
+
+ollama:
+  host: "http://localhost:11434"
+  model: "gemma3:4b"
+  temperature: 0.1        # casi determinista, fijado por el profesor
+  repeat_penalty: 1.2     # evita bucles en modelos chicos (rango sugerido 1.1-1.3)
+  num_ctx: 4096           # ventana de contexto; el prompt es corto, no hace falta más
+  num_predict: 200        # fuerza respuestas breves y accionables (rango 150-250)
+  timeout_seconds: 60
+
+system_prompt_path: "src/llm_explainer/system_prompt.txt"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Umbrales para convertir variables *_slope a etiqueta de texto
+# ─────────────────────────────────────────────────────────────────────────────
+# Motivo: gemma3:4b leyó mal el SIGNO de platelet_slope (+3.857) y lo describió
+# como "pendiente descendente" / "es negativo (3.857)" pese a que la descripción
+# clínica explicaba la regla. Mismo patrón de solución que el score determinístico:
+# el pipeline resuelve la semántica y al LLM le llega una etiqueta, no un número.
+#
+# Derivación (NO son valores inventados): para cada variable, el umbral es el
+# percentil 75 del VALOR ABSOLUTO de su pendiente, calculado sobre las
+# 28,902 filas de ml_features (cohorte v2, db/mimic4_lpp.duckdb), el 2026-11-09.
+# (Hasta el 2026-11-09 venían de la cohorte v0; la comparación está en
+# results/llm/umbrales_pendiente.csv.)
+# Regla aplicada:
+#     |valor| <  umbral  -> "estable"
+#      valor >= umbral   -> "en aumento"
+#      valor <= -umbral  -> "en descenso"
+#      valor is NULL     -> "sin tendencia calculable (menos de 2 mediciones)"
+# Con P75 solo se etiqueta dirección cuando la magnitud está en el cuartil
+# superior de lo observado; el resto queda como "estable" (criterio conservador).
+slope_thresholds:
+  heart_rate_slope: 0.6088   # n=28865, P50|v|=0.3191, P90|v|=1.0200
+  sbp_slope: 1.1568   # n=27531, P50|v|=0.5673, P90|v|=2.4109
+  dbp_slope: 0.8237   # n=27530, P50|v|=0.3853, P90|v|=1.7936
+  spo2_slope: 0.1325   # n=28847, P50|v|=0.0675, P90|v|=0.2326
+  rr_slope: 0.2358   # n=28792, P50|v|=0.1268, P90|v|=0.4087
+  temp_c_slope: 0.0212   # n=28280, P50|v|=0.0102, P90|v|=0.0406
+  gcs_eye_slope: 0.0435   # n=28542, P50|v|=0.0000, P90|v|=0.0787
+  gcs_verbal_slope: 0.0652   # n=28530, P50|v|=0.0000, P90|v|=0.1109
+  gcs_motor_slope: 0.0305   # n=28524, P50|v|=0.0000, P90|v|=0.1250
+  albumin_slope: 0.0219   # n=3055, P50|v|=0.0118, P90|v|=0.0423
+  hemoglobin_slope: 0.0447   # n=26757, P50|v|=0.0248, P90|v|=0.0689
+  creatinine_slope: 0.0103   # n=26981, P50|v|=0.0046, P90|v|=0.0242
+  glucose_slope: 1.7356   # n=26877, P50|v|=0.8593, P90|v|=3.1724
+  bun_slope: 0.2740   # n=26980, P50|v|=0.1367, P90|v|=0.4981
+  sodium_slope: 0.1379   # n=27009, P50|v|=0.0793, P90|v|=0.2127
+  platelet_slope: 1.3043   # n=26741, P50|v|=0.6891, P90|v|=2.2497
+  hematocrit_slope: 0.1360   # n=26780, P50|v|=0.0760, P90|v|=0.2117
+  crp_slope: 2.9884   # n=205, P50|v|=1.1754, P90|v|=5.2337
+  inr_slope: 0.0116   # n=20097, P50|v|=0.0043, P90|v|=0.0303
+  lactate_slope: 0.1152   # n=12548, P50|v|=0.0443, P90|v|=0.2547
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Vocabulario cerrado de acciones preventivas
+# ─────────────────────────────────────────────────────────────────────────────
+# Motivo: en la cuarta corrida, gemma3:4b sugirio "medidas preventivas para reducir
+# el riesgo de trombosis" en 3/3 corridas de hadm_id=28389508, pese a que la
+# trombosis no aparece en el payload (el unico dato relacionado era platelet_min=257,
+# un recuento NORMAL). El modelo salta de "plaquetas" a "trombosis" por asociacion
+# libre. Solucion, mismo patron que score y slope: quitarle el grado de libertad.
+#
+# Cada accion declara que categorias de feature la activan. build_payload calcula
+# por caso que acciones estan habilitadas (segun las features realmente presentes)
+# y solo esas se le ofrecen al LLM como enum en el JSON schema de Ollama, que las
+# fuerza a nivel de sampler, no de instruccion.
+acciones_preventivas:
+  reposicionamiento_programado:
+    texto: "reposicionamiento programado cada 2 horas"
+    activada_por: [braden_mobility, braden_activity, braden_total, los_icu_hours, los_hosp_hours]
+  superficie_redistribucion_presion:
+    texto: "uso de superficie de redistribucion de presion"
+    activada_por: [braden_friction, braden_total, braden_mobility]
+  manejo_humedad:
+    texto: "manejo de humedad y cuidado de la piel perineal"
+    activada_por: [braden_moisture, incontinence]
+  revision_nutricional:
+    texto: "revision nutricional"
+    activada_por: [braden_nutrition, albumin, malnutrition]
+  evaluacion_cutanea_frecuente:
+    texto: "evaluacion cutanea sacra frecuente"
+    activada_por: [braden_sensory, gcs_eye, gcs_verbal, gcs_motor, braden_mobility]
+  vigilancia_oxigenacion_tisular:
+    texto: "vigilancia de oxigenacion tisular"
+    activada_por: [hemoglobin, hematocrit, anemia, spo2]
+  control_estabilidad_hemodinamica:
+    texto: "control de estabilidad hemodinamica"
+    activada_por: [sepsis, lactate, sbp, dbp, heart_rate]
+  reevaluacion_periodica_riesgo:
+    texto: "reevaluacion periodica del riesgo"
+    activada_por: [charlson_score, los_hosp_hours, los_icu_hours, age_at_adm]
+  validacion_enfermeria:
+    texto: "validacion clinica por enfermeria antes de actuar"
+    activada_por: []   # siempre habilitada, no depende de features del caso
+
+# Salida estructurada de Ollama (verificado en 0.33.3: soporta JSON schema con enum)
+structured_output:
+  enabled: true
+  max_intentos: 3     # 1 intento + 2 reintentos, segun lo pedido
+  max_acciones: 3
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Umbrales de VALOR para habilitar una accion (no basta la presencia)
+# ─────────────────────────────────────────────────────────────────────────────
+# Motivo: en la quinta corrida, hadm_id=29328151 (riesgo 0.00%, braden_total=19 =
+# sin riesgo funcional) recibio "uso de superficie de redistribucion de presion",
+# porque el gate solo verificaba que braden_total ESTUVIERA en el payload. Ahora
+# ademas exige que el VALOR justifique la accion.
+#
+# sufijos_validos: solo esas variantes son clinicamente comparables contra el
+# umbral. Un braden_mobility_last=2 significa movilidad reducida; un
+# braden_mobility_count=2 significa "se midio 2 veces" y no dice nada del riesgo.
+# Las variantes _std, _count, _slope y _flag_missing nunca habilitan una accion.
+#
+# Puntos de corte clinicos: Braden total <=18 = en riesgo (19-23 sin riesgo);
+# subescalas Braden <=2 = deterioro; albumina <3.5 g/dL; hemoglobina <10 g/dL;
+# hematocrito <30%; SpO2 <92%; lactato >2 mmol/L.
+activadores_umbral:
+  braden_total:      {op: "<=", valor: 18,   sufijos_validos: [""]}
+  braden_mobility:   {op: "<=", valor: 2,    sufijos_validos: ["_last"]}
+  braden_activity:   {op: "<=", valor: 2,    sufijos_validos: ["_last"]}
+  braden_friction:   {op: "<=", valor: 2,    sufijos_validos: ["_last"]}
+  braden_sensory:    {op: "<=", valor: 2,    sufijos_validos: ["_last"]}
+  braden_moisture:   {op: "<=", valor: 2,    sufijos_validos: ["_last"]}
+  braden_nutrition:  {op: "<=", valor: 2,    sufijos_validos: ["_last"]}
+  albumin:           {op: "<",  valor: 3.5,  sufijos_validos: ["_last", "_min", "_mean"]}
+  hemoglobin:        {op: "<",  valor: 10.0, sufijos_validos: ["_last", "_min", "_mean"]}
+  hematocrit:        {op: "<",  valor: 30.0, sufijos_validos: ["_last", "_min", "_mean"]}
+  spo2:              {op: "<",  valor: 92.0, sufijos_validos: ["_last", "_min", "_mean"]}
+  lactate:           {op: ">",  valor: 2.0,  sufijos_validos: ["_last", "_max", "_mean"]}
+  charlson_score:    {op: ">=", valor: 1,    sufijos_validos: [""]}
+  los_hosp_hours:    {op: ">=", valor: 72,   sufijos_validos: [""]}
+  los_icu_hours:     {op: ">=", valor: 48,   sufijos_validos: [""]}
+  age_at_adm:        {op: ">=", valor: 75,   sufijos_validos: [""]}
+  sepsis:            {op: ">=", valor: 1,    sufijos_validos: [""]}
+  malnutrition:      {op: ">=", valor: 1,    sufijos_validos: [""]}
+  anemia:            {op: ">=", valor: 1,    sufijos_validos: [""]}
+  incontinence:      {op: ">=", valor: 1,    sufijos_validos: [""]}
+  gcs_eye:           {op: "<=", valor: 3,    sufijos_validos: ["_mean", "_last", "_min"]}
+  gcs_verbal:        {op: "<=", valor: 4,    sufijos_validos: ["_mean", "_last", "_min"]}
+  gcs_motor:         {op: "<=", valor: 5,    sufijos_validos: ["_mean", "_last", "_min"]}
+
+system_prompt_frase_path: "src/llm_explainer/system_prompt_frase.txt"
+system_prompt_acciones_path: "src/llm_explainer/system_prompt_acciones.txt"

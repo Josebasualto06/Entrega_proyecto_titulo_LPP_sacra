@@ -1,0 +1,20 @@
+{
+  "casos": 200,
+  "casos_por_clase": 100,
+  "reportes": 600,
+  "ejecuciones_por_caso": 3,
+  "semillas": [
+    42,
+    43,
+    44
+  ],
+  "segundos_por_reporte_mediana": 21.4,
+  "segundos_por_reporte_media": 21.1,
+  "segundos_por_reporte_p90": 32.0,
+  "segundos_modelo_sin_regenerar_mediana": 14.0,
+  "horas_de_generacion": 3.51,
+  "reportes_con_pausa_del_equipo_excluidos_del_tiempo": 1,
+  "etiquetado_reportes": 60,
+  "etiquetado_marcados_en_muestra": 30,
+  "reportes_marcados_por_el_detector": 246
+}

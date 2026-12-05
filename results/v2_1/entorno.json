@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-11-09T17:15:35",
+  "version_resultados": "v2_1",
+  "n_jobs": 4,
+  "semilla_base": 42,
+  "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "nucleos_logicos": 16,
+  "sistema_operativo": "Windows 11 (10.0.26100)",
+  "python": "3.13.2",
+  "xgboost": "3.4.1",
+  "numpy": "2.4.6",
+  "scikit-learn": "1.9.0",
+  "scipy": "1.17.1"
+}

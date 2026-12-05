@@ -1,0 +1,4 @@
+par,top10_global_compartidas,top5_por_caso_media,top5_por_caso_pct,positivos
+XGB-RF,5,2.89,57.8,162
+XGB-LR,2,0.93,18.5,162
+RF-LR,1,0.73,14.7,162

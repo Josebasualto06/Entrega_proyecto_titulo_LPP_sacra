@@ -1,0 +1,79 @@
+{
+  "version": "v2_1_estricto",
+  "n_test": 4359,
+  "positivos_test": 162,
+  "top10_global": {
+    "XGB": [
+      "braden_total",
+      "braden_friction_last",
+      "glucose_std",
+      "spo2_mean",
+      "gcs_verbal_mean",
+      "temp_c_count",
+      "spo2_slope",
+      "braden_mobility_last",
+      "rr_min",
+      "hematocrit_std"
+    ],
+    "RF": [
+      "braden_total",
+      "braden_friction_last",
+      "braden_mobility_last",
+      "braden_activity_last",
+      "braden_sensory_last",
+      "bun_max",
+      "bun_mean",
+      "braden_nutrition_last",
+      "gcs_verbal_last",
+      "bun_median"
+    ],
+    "LR": [
+      "sbp_mean",
+      "creatinine_max",
+      "braden_friction_last",
+      "gcs_motor_min",
+      "spo2_mean",
+      "braden_friction_count",
+      "hemoglobin_mean",
+      "rr_count",
+      "gcs_motor_std",
+      "albumin_max"
+    ]
+  },
+  "conteos_en_top10": {
+    "XGB": 1,
+    "RF": 0,
+    "LR": 2
+  },
+  "solapamiento": [
+    {
+      "par": "XGB-RF",
+      "top10_global_compartidas": 3,
+      "top5_por_caso_media": 2.38,
+      "top5_por_caso_pct": 47.7,
+      "positivos": 162
+    },
+    {
+      "par": "XGB-LR",
+      "top10_global_compartidas": 2,
+      "top5_por_caso_media": 0.83,
+      "top5_por_caso_pct": 16.7,
+      "positivos": 162
+    },
+    {
+      "par": "RF-LR",
+      "top10_global_compartidas": 1,
+      "top5_por_caso_media": 0.78,
+      "top5_por_caso_pct": 15.7,
+      "positivos": 162
+    }
+  ],
+  "positivos_sin_variable_comun_a_los_tres_top5": 78,
+  "lr_pares_colineales_signo_opuesto": 54,
+  "lr_umbral_correlacion": 0.9,
+  "clasificacion_unanime_pct": 72.0,
+  "admisiones_discrepantes": 1219,
+  "positivos_discrepantes": 37,
+  "fn_xgb": 15,
+  "fn_xgb_detectados_por_otro_modelo": 7
+}

@@ -1,0 +1,5 @@
+configuracion,descripcion,n_variables,cv_auprc_media,cv_auprc_sd,cv_auroc_media,cv_auroc_sd,test_auroc,test_auprc,test_razon_auprc_prevalencia
+M1,Solo Braden,20,0.1597,0.0343,0.7929,0.0223,0.8024,0.173,4.65
+M2,Sin Braden,211,0.1534,0.0214,0.7853,0.0127,0.7964,0.165,4.44
+M3,Modelo principal,231,0.2212,0.0334,0.8398,0.0121,0.8525,0.2452,6.6
+M6,Sin comorbilidades,214,0.2222,0.0335,0.8374,0.015,0.8439,0.233,6.27

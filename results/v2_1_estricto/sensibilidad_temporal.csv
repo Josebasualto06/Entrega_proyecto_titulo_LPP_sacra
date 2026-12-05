@@ -1,0 +1,5 @@
+﻿configuracion,n_features,test_auroc,test_auprc,lift,sens,vpp,pct_alertados
+completo,231,0.8525,0.2452,6.6,0.9074,0.079,42.7
+sin_estancia,231,0.8525,0.2452,6.6,0.9074,0.079,42.7
+sin_dx_alta,231,0.8525,0.2452,6.6,0.9074,0.079,42.7
+estricto,231,0.8525,0.2452,6.6,0.9074,0.079,42.7

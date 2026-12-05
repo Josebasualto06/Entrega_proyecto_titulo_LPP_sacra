@@ -1,0 +1,3 @@
+redaccion,frases,factores,mencionados,cobertura_pct,cobertura_ic_inf,cobertura_ic_sup,factores_invertidos,frases_marcadas,cifras_ajenas,cifras,palabras_media,palabras_mediana,palabras_p90
+Modelo de lenguaje,600,3000,2344,78.1,76.6,79.6,357,246,5,2394,44.9,43.0,61.0
+Plantilla,200,1000,1000,100.0,99.6,100.0,14,13,0,2063,73.1,73.0,78.0

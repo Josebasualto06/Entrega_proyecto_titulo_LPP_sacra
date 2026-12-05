@@ -1,0 +1,290 @@
+PROYECTO DE TÍTULO
+Predicción de lesión por presión sacra en adultos mayores de UCI con MIMIC-IV v3.1
+Código y resultados agregados del proyecto
+========================================================================================================
+
+Este archivo contiene el código con que se obtuvieron los resultados del informe y los resultados
+agregados que produjo: tablas y resúmenes sin filas por paciente, de los que sale cada cifra del
+informe. El informe y la presentación se entregan por separado.
+
+No trae datos de pacientes. La sección QUÉ FALTA PARA EJECUTAR EL CÓDIGO explica qué archivos no se
+incluyen, qué información tienen, por qué no se pueden compartir y qué resumen va en su lugar.
+
+Cada script explica en su encabezado qué lee, qué produce y con qué comando se ejecuta.
+
+
+CÓDIGO
+--------------------------------------------------------------------------------------------------------
+
+1. COHORTE Y VARIABLES
+   src/db_build.py                                Carga MIMIC-IV v3.1 en DuckDB y construye la cohorte y las
+                                                  tablas derivadas.
+   src/flujo_cohorte.py                           Cuenta las admisiones que quedan en cada criterio de la cohorte.
+   src/charlson.py                                Pesos y cálculo del índice de comorbilidad de Charlson.
+   src/feature_engineering.py                     Construye las variables de entrada (tabla ml_features).
+   src/variables_entrada.py                       Tabla auditada de las variables de entrada.
+   src/export_splits.py                           Aplica la partición por paciente, imputa y escala.
+   src/utils.py                                   Rutas, versión del lote y funciones comunes.
+   src/modelos.py                                 Definición única de los modelos y sus hiperparámetros: regresión
+                                                  logística, bosque aleatorio y XGBoost.
+
+2. ENTRENAMIENTO
+   src/correr_lote_v2_1.py                        Corre en orden el entrenamiento y los análisis del lote, y
+                                                  registra cada paso.
+   src/train_baseline.py                          Entrena los tres modelos y los evalúa en el conjunto de prueba.
+   src/charlson_ablacion.py                       Compara variantes del índice de Charlson para elegir la que usa
+                                                  el modelo.
+   src/contraste_estricto.py                      Modelo con solo la información de las primeras 48 horas frente
+                                                  al completo.
+   src/estabilidad_modelos.py                     Validación cruzada repetida 5 x 5: variación por semilla y por
+                                                  número de hilos.
+
+3. ANÁLISIS ESTADÍSTICO E INTERPRETACIÓN
+   src/stats/__init__.py                          (paquete)
+   src/stats/corrected_ttest.py                   Prueba t con la corrección de Nadeau y Bengio para validación
+                                                  cruzada.
+   src/ablation_study.py                          Ablaciones frente a Braden y prueba de la hipótesis principal.
+   src/braden_clinico.py                          Escala de Braden con sus cortes clínicos, como línea base.
+   src/contraste_pareado_corregido.py             Prueba t pareada por pliegue, con y sin la corrección.
+   src/posthoc_friedman.py                        Prueba de Friedman y comparación post hoc de los tres
+                                                  algoritmos.
+   src/punto_operativo_carga_fija.py              Los tres modelos comparados con la misma carga de alertas.
+   src/calibracion_utilidad.py                    Calibración de los puntajes y utilidad clínica.
+   src/sensibilidad_temporal.py                   Cuánto rendimiento depende de información posterior a las 48
+                                                  horas.
+   src/analisis_version_final.py                  Pacientes con más de una admisión, bootstrap por paciente y
+                                                  ablación del índice.
+   src/charlson_pesos_comparacion.py              Efecto de los pesos con que se calcula el índice de Charlson.
+   src/generate_confusion_matrices.py             Matrices de confusión en el conjunto de prueba.
+   src/shap_analysis.py                           Valores SHAP (TreeSHAP) del modelo principal.
+   src/shap_analysis_multi.py                     Valores SHAP de los tres modelos.
+   src/comparacion_atribucion.py                  Coincidencia entre modelos de las variables que más pesan.
+   src/charlson_shap_comparacion.py               Efecto del índice de Charlson en la explicación SHAP.
+   src/documentacion_lpp.py                       Primera documentación de enfermería de una LPP sacra o coxígea
+                                                  en chartevents (momento de aparición de la lesión).
+
+4. GRÁFICOS Y TABLAS DEL INFORME
+   src/estilo_figuras.py                          Estilo común de las figuras.
+   src/figuras_informe.py                         Figuras del capítulo 4 y del Anexo A.
+   src/figuras_metodologia.py                     Diagramas del capítulo 3 (TikZ).
+   src/tablas_informe.py                          Tablas del informe (incluida la de variables de entrada del
+                                                  Anexo E) y registro de cada cifra con su archivo de origen.
+   src/verificar_informe.py                       Comprueba que cada número del informe tenga un archivo de
+                                                  respaldo.
+
+5. CAPA DE EXPLICACIÓN CON MODELO DE LENGUAJE (gemma3:4b en Ollama)
+   src/llm_explainer/__init__.py                  (paquete)
+   src/llm_explainer/build_payload.py             Arma lo que recibe el modelo de lenguaje: predicción y valores
+                                                  SHAP.
+   src/llm_explainer/system_prompt.txt            Instrucciones del modelo de lenguaje.
+   src/llm_explainer/system_prompt_acciones.txt   Instrucciones del modelo de lenguaje (acciones).
+   src/llm_explainer/system_prompt_frase.txt      Instrucciones del modelo de lenguaje (frase).
+   src/llm_explainer/ollama_client.py             Cliente del modelo de lenguaje local.
+   src/llm_explainer/verificador.py               Frase de atribución por plantilla y verificador automático.
+   src/llm_explainer/umbrales_pendiente.py        Umbrales que convierten las tendencias de las variables en
+                                                  texto.
+   src/llm_explainer/calibrador.py                Calibración de Platt de cada modelo, ajustada solo en
+                                                  validación.
+   src/llm_explainer/seleccion_casos_v2.py        Selección reproducible de los casos ilustrativos.
+   src/llm_explainer/barrido_temperatura.py       Evaluación de la capa con distintas temperaturas y semillas.
+   src/llm_explainer/muestra_ampliada.py          Genera los reportes de la muestra ampliada.
+   src/llm_explainer/evaluacion_ampliada.py       Métricas de la muestra ampliada y figuras de la capa.
+   src/llm_explainer/validez_detector.py          Validez de la regla de detección frente al etiquetado de
+                                                  referencia.
+   src/llm_explainer/tasa_ponderada.py            Tasa de reportes con inversión ponderada por la prevalencia
+                                                  del conjunto de prueba.
+   src/llm_explainer/acuerdo_etiquetado.py        Acuerdo entre pasadas de etiquetado (kappa de Cohen).
+   src/llm_explainer/casos_error.py               Reportes para un falso negativo y un falso positivo del modelo.
+   src/llm_explainer/documentar_configuracion.py  Registra la configuración completa de la capa.
+
+6. CONFIGURACIÓN
+   configs/config.yaml                            Criterios de cohorte, semillas, ventana de 48 horas y 4 hilos de
+                                                  ejecución.
+   configs/llm_config.yaml                        Parámetros del modelo de lenguaje.
+   requirements.txt                               Dependencias de Python.
+
+
+RESULTADOS AGREGADOS (111 archivos)
+--------------------------------------------------------------------------------------------------------
+   results/v2_1_estricto/               21  Modelo principal (solo información de las primeras 48 horas): métricas
+                                            en prueba, ablaciones frente a Braden, contrastes, calibración,
+                                            estabilidad, importancia SHAP global, entorno de ejecución y el
+                                            registro de cifras del informe (cifras_informe.csv).
+   results/v2_1_estricto/tables/        23  Una tabla por análisis del modelo principal.
+   results/v2_1_estricto/tables/llm_*   14  Métricas de la capa de explicación: validez de la regla de detección,
+                                            verificador, temperatura, muestra ampliada, tasa ponderada por la
+                                            prevalencia, segunda llamada y tiempos.
+   results/v2_1_estricto/sensibilidad_temporal_etiqueta/
+                                         3  Primera documentación de enfermería de la LPP sacra: conteos por tramo
+                                            de horas desde el ingreso a UCI, resumen y textos de localización, sin
+                                            filas por paciente.
+   results/v2_1_estricto/llm/            4  Calibradores de Platt, determinismo por caso, y equipo y entorno de la
+                                            muestra ampliada.
+   results/v2_1/                        40  Modelo completo, que además usa la estancia total y los diagnósticos
+                                            de alta, como análisis de sensibilidad.
+   results/tables/                       3  Cohorte: admisiones por criterio, corrección de la etiqueta y pesos
+                                            del índice de Charlson.
+   results/llm/                          1  Configuración completa de la capa de explicación.
+   data/splits_v2_1_estricto/            2  Resumen de la partición (admisiones, pacientes y casos por conjunto) y
+                                            lista de las 231 variables.
+
+
+CÓMO COMPROBAR LAS CIFRAS DEL INFORME
+--------------------------------------------------------------------------------------------------------
+   results/v2_1_estricto/cifras_informe.csv registra cada número que cita el informe: su clave, su
+   valor, cómo se escribe, el archivo del que sale y el campo. El Anexo D del informe (Trazabilidad de
+   resultados) indica el archivo que respalda cada tabla y cada figura, y src/verificar_informe.py
+   contrasta la fuente LaTeX del informe con ese registro. De las 1.850 cifras registradas:
+
+    1.566  tienen su archivo en este zip (resultados agregados, configuración o código)
+      175  salen de archivos con datos por paciente (ver la sección siguiente)
+      109  son cifras de la literatura citada, respaldadas por la bibliografía del informe
+
+
+QUÉ FALTA PARA EJECUTAR EL CÓDIGO Y POR QUÉ NO SE INCLUYE
+--------------------------------------------------------------------------------------------------------
+   MIMIC-IV v3.1 se distribuye bajo el acuerdo de uso de datos de PhysioNet (PhysioNet Credentialed
+   Health Data Use Agreement 1.5.0). En su cláusula 3, quien lo firma se compromete a no compartir el
+   acceso a los datos con nadie más:
+
+      "I will not share access to PhysioNet restricted data with anyone else."
+      (No compartiré el acceso a los datos restringidos de PhysioNet con nadie más.)
+
+   PhysioNet indica además, en sus pautas para crear conjuntos de datos y modelos a partir de MIMIC, que
+   todo conjunto de datos o modelo derivado debe tratarse como información sensible y compartirse solo
+   en PhysioNet, bajo el mismo acuerdo. Por eso este zip no trae los datos, sus derivados por paciente
+   ni los modelos entrenados.
+
+   En los trabajos con MIMIC lo habitual es compartir el código y no los datos. El mismo acuerdo apunta
+   en esa dirección: en su cláusula 9, quien difunde sus resultados se compromete a aportar el código
+   que los produjo a un repositorio abierto a la comunidad científica. Quien quiera repetir el trabajo
+   pide su propio acceso en PhysioNet (https://physionet.org/content/mimiciv/3.1/): una cuenta
+   acreditada, el curso CITI "Data or Specimens Only Research" y la firma del acuerdo. Con ese acceso,
+   el código vuelve a generar todo lo que falta, salvo la partición fija (punto 3).
+
+   Lo que falta, en el orden en que el código lo necesita:
+
+   1. hosp/ e icu/  (22 y 9 archivos .csv.gz)
+      Qué tiene:    Las tablas originales de MIMIC-IV v3.1: admisiones, diagnósticos, exámenes de
+                    laboratorio y registros de la UCI (signos vitales y escala de Braden, entre otros),
+                    con filas por paciente.
+      Scripts:      Lo lee src/db_build.py.
+      Por qué no:   Son los datos de MIMIC-IV. Solo PhysioNet los entrega, a cada persona con acceso
+                    aprobado.
+      En su lugar:  results/tables/flujo_cohorte.csv (admisiones que quedan en cada criterio de la
+                    cohorte).
+
+   2. db/mimic4_lpp.duckdb  (base de la cohorte, 299 MB)
+      Qué tiene:    Las tablas de MIMIC-IV cargadas en DuckDB y las tablas derivadas del proyecto:
+                    cohorte, etiqueta, comorbilidades y variables de entrada (ml_features).
+      Scripts:      La producen src/db_build.py y src/feature_engineering.py; la leen
+                    src/export_splits.py y varios análisis.
+      Por qué no:   Es un derivado de MIMIC-IV con una fila por admisión.
+      En su lugar:  results/tables/flujo_cohorte.csv, results/tables/correccion_etiqueta.csv,
+                    results/tables/charlson_pesos_comparacion.csv y la Tabla 1 de la cohorte
+                    (results/v2_1_estricto/tables/tabla1_cohorte.csv).
+
+   3. data/splits/split_assignment.csv  (partición fija)
+      Qué tiene:    Una fila por admisión: identificador del paciente y de la admisión, etiqueta y
+                    conjunto asignado (entrenamiento, validación o prueba). Se fijó una sola vez,
+                    agrupando por paciente (70 %, 15 % y 15 %), y todas las versiones usan la misma.
+      Scripts:      La lee src/export_splits.py, que se detiene si no la encuentra.
+      Por qué no:   Asigna admisiones concretas a cada conjunto.
+      En su lugar:  data/splits_v2_1_estricto/splits_summary.csv (admisiones, pacientes y casos por
+                    conjunto).
+
+   4. data/splits_v2_1_estricto/: train.parquet, val.parquet, test.parquet y preprocessing.pkl
+      Qué tiene:    Los conjuntos de entrenamiento, validación y prueba: una fila por admisión, con sus
+                    identificadores, las 231 variables y la etiqueta. preprocessing.pkl guarda la
+                    imputación y el escalado ajustados en entrenamiento. El modelo completo tiene los
+                    suyos en data/splits_v2_1/.
+      Scripts:      Los produce src/export_splits.py; los leen el entrenamiento, los análisis y la capa
+                    de explicación.
+      Por qué no:   Tienen una fila por paciente.
+      En su lugar:  data/splits_v2_1_estricto/feature_list.json (las 231 variables) y
+                    results/v2_1_estricto/tables/variables_entrada.csv (su tabla auditada).
+
+   5. models/v2_1_estricto/ y models/v2_1/  (modelos entrenados)
+      Qué tiene:    Regresión logística, bosque aleatorio y XGBoost entrenados (lr_baseline.pkl,
+                    rf_baseline.pkl y xgb_baseline.pkl), el XGBoost de la ablación (xgb_m3.pkl) y los
+                    calibradores de Platt (platt_*.pkl).
+      Scripts:      Los producen src/train_baseline.py, src/ablation_study.py y
+                    src/llm_explainer/calibrador.py; los leen los análisis, las figuras y la capa de
+                    explicación.
+      Por qué no:   PhysioNet pide tratar los modelos derivados de MIMIC como información sensible.
+      En su lugar:  results/v2_1_estricto/metrics_baseline.json (métricas en prueba),
+                    results/v2_1_estricto/calibracion_utilidad.json y
+                    results/v2_1_estricto/llm/calibradores.json (calibración). Los hiperparámetros están
+                    en src/modelos.py.
+
+   6. results/v2_1_estricto/shap_values_sacro*.parquet  (4 archivos)
+      Qué tiene:    El valor SHAP de cada una de las 231 variables para cada admisión de prueba, en el
+                    modelo principal y en los tres modelos.
+      Scripts:      Los producen src/shap_analysis.py y src/shap_analysis_multi.py; los leen la
+                    comparación de atribución, las figuras y la capa de explicación.
+      Por qué no:   Tienen una fila por paciente.
+      En su lugar:  results/v2_1_estricto/tables/atribucion_top_global.csv (importancia global de cada
+                    variable) y results/v2_1_estricto/tables/atribucion_solapamiento.csv (coincidencia
+                    entre modelos).
+
+   7. Archivos por caso de la capa de explicación (results/v2_1_estricto/llm/)
+      Qué tiene:    muestra_ampliada/: las 200 admisiones de la muestra, lo que recibió el modelo de
+                    lenguaje para cada una (payloads/), sus 600 reportes (tres ejecuciones por
+                    admisión), los factores que menciona cada reporte y la frase por plantilla.
+                    barrido/, barrido_temperatura.csv, experimento_semilla.csv y seleccion_casos_v2.csv:
+                    los cinco casos ilustrativos y sus reportes a cinco temperaturas. casos_error/: el
+                    falso negativo y el falso positivo, con su reporte.
+      Scripts:      Los producen seleccion_casos_v2.py, barrido_temperatura.py, muestra_ampliada.py y
+                    casos_error.py (src/llm_explainer/); los leen evaluacion_ampliada.py,
+                    validez_detector.py y src/tablas_informe.py.
+      Por qué no:   Describen el riesgo y los factores de admisiones concretas.
+      En su lugar:  results/v2_1_estricto/tables/llm_*.csv (métricas de la capa) y
+                    results/v2_1_estricto/llm/determinismo_por_caso.csv. El informe reproduce el reporte
+                    completo del caso A y reportes de la evaluación por temperatura (Anexo C), y
+                    describe el falso negativo y el falso positivo.
+
+   8. results/v2_1_estricto/sensibilidad_temporal_etiqueta/: documentacion_cohorte.csv y
+      documentacion_positivos.csv
+      Qué tiene:    Una fila por admisión de la cohorte con la hora de la primera documentación de
+                    enfermería de una LPP sacra o coxígea y las horas desde el ingreso a UCI.
+      Scripts:      Los produce src/documentacion_lpp.py.
+      Por qué no:   Tienen una fila por admisión.
+      En su lugar:  resumen_documentacion.json, documentacion_tramos.csv y valores_localizacion.csv, en
+                    la misma carpeta.
+
+   9. ETIQUETADO_MANUAL.csv, REVISION_AUTOR_ETIQUETADO.csv y etiquetado_asistido/
+      Qué tiene:    El etiquetado de referencia: para 60 reportes, la frase del modelo de lenguaje, los
+                    factores que según SHAP aumentan y disminuyen el riesgo, y si la frase invierte
+                    alguno. Incluye las dos pasadas independientes del etiquetado asistido por IA y la
+                    planilla de revisión ciega del autor.
+      Scripts:      Los leen src/llm_explainer/validez_detector.py y
+                    src/llm_explainer/acuerdo_etiquetado.py.
+      Por qué no:   Cada fila describe el reporte de una admisión.
+      En su lugar:  results/v2_1_estricto/tables/llm_validez_acuerdo.csv (acuerdo entre pasadas y kappa)
+                    y results/v2_1_estricto/tables/llm_validez_detector.csv (validez de la regla de
+                    detección).
+
+
+ORDEN DE EJECUCIÓN (con acceso a MIMIC-IV v3.1)
+--------------------------------------------------------------------------------------------------------
+   Requiere las carpetas hosp/ e icu/ de MIMIC-IV v3.1 en la raíz del proyecto, Python 3.13 con
+   requirements.txt y, para la capa de explicación, Ollama con el modelo gemma3:4b.
+
+   1. Cohorte y variables:
+        python src/db_build.py
+        python src/feature_engineering.py
+   2. Partición: src/export_splits.py reaplica data/splits/split_assignment.csv (punto 3). Sin ese
+      archivo hay que generar una partición nueva con la misma regla (70 %, 15 % y 15 %, agrupando por
+      paciente), y las cifras pueden variar levemente respecto del informe.
+   3. Modelo principal (solo información de las primeras 48 horas):
+        python src/correr_lote_v2_1.py --version v2_1_estricto --variables estricto
+        LPP_VERSION=v2_1_estricto LPP_VARIABLES=estricto python src/analisis_version_final.py
+      Modelo completo (análisis de sensibilidad):
+        python src/correr_lote_v2_1.py
+   4. Los análisis que no corre el lote y la capa de explicación se ejecutan uno por uno, con la versión
+      (LPP_VERSION) que indica el encabezado de cada script.
+   5. Tablas y gráficos del informe:
+        python src/tablas_informe.py
+        python src/figuras_informe.py
+
+El uso de asistentes de IA en el desarrollo se declara en el informe.

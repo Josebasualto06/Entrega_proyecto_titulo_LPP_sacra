@@ -1,0 +1,26 @@
+{
+  "positivos": 1033,
+  "con_documentacion_de_lpp": 947,
+  "con_documentacion_sacra": 885,
+  "sacra_en_ventana_48h": 757,
+  "sacra_antes_ingreso_uci": 38,
+  "mediana_horas_desde_ingreso_uci": 1.6608333333333334,
+  "negativos": 27869,
+  "negativos_con_documentacion_sacra": 2839,
+  "negativos_sacra_en_ventana_48h": 1952,
+  "items": [
+    228506,
+    228507,
+    228508,
+    228509,
+    228510,
+    228511,
+    228512,
+    228513,
+    228514,
+    228515,
+    229864
+  ],
+  "regla_sacro": "(sacr|coccy|coxis|sacrum|sacral)",
+  "segundos": 92.4
+}
